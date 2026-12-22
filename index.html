@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Где мы ищем близняк</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23e3b22c'/><circle cx='16' cy='16' r='9' fill='%232f9e62'/></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme')
+      ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <div id="map"></div>
+
+  <section class="box panel" aria-label="Поиск и легенда">
+    <header>
+      <h1>Где мы ищем близняк</h1>
+      <button id="theme" type="button" aria-label="Сменить тему" title="Сменить тему">◐</button>
+    </header>
+    <form id="search">
+      <input id="city" placeholder="Выберите город" aria-label="Город, по-польски или по-русски" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="cities" aria-autocomplete="list">
+      <div id="cities" role="listbox" aria-label="Города" hidden></div>
+    </form>
+    <button id="all" type="button" aria-pressed="false">Показать все зоны</button>
+    <dl class="legend">
+      <div><dt class="green">Зелёная зона: супер</dt><dd>Город и <span data-km="near">15 км вокруг большого, 5 км вокруг среднего</span></dd></div>
+      <div><dt class="yellow">Жёлтая зона: приемлемо</dt><dd><span data-km="far">До 20 км от большого, до 10 км от среднего</span></dd></div>
+      <div><dt class="scenic">Город у воды или гор</dt></div>
+    </dl>
+    <p class="note">Расстояние считаем от границы города. Внутри города тоже подходит, но обычно дороже.</p>
+  </section>
+
+  <aside id="card" class="box card" aria-live="polite" hidden></aside>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

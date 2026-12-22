@@ -1,0 +1,12 @@
+{
+  "name": "flat-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --env-file-if-exists=.env scripts/build-data.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "@turf/turf": "7.5.1"
+  }
+}

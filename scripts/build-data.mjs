@@ -1,0 +1,369 @@
+// Выгружает открытые данные и считает зоны: BDL_KEY=... npm run build
+// Без BDL_KEY показатели GUS остаются null. Ответы лежат в .cache; удалите её, чтобы обновить данные.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import * as turf from '@turf/turf';
+import { CITIES, AIRPORTS, RU } from './cities.mjs';
+
+const KM = { big: [15, 20], mid: [5, 10], scenic: [5, 10] };
+const BBOX = '49,14,55,20.5';
+const YEARS = 21;
+const TIMEOUT = Number(process.env.TIMEOUT ?? 60000);
+const MAX_WAIT = Number(process.env.MAX_WAIT ?? 60000);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fc = features => turf.featureCollection(features);
+const root = new URL('../', import.meta.url);
+mkdirSync(new URL('.cache/', root), { recursive: true });
+
+async function cached(key, load) {
+  const file = new URL(`.cache/${createHash('sha1').update(key).digest('hex')}.json`, root);
+  if (existsSync(file)) return JSON.parse(readFileSync(file));
+  const data = await load();
+  writeFileSync(file, JSON.stringify(data));
+  return data;
+}
+
+// Публичные серверы Overpass часто перегружены, поэтому чередуем два
+const OVERPASS = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter'];
+const overpass = query => cached(query, async () => {
+  for (let wait = 1000, n = 0; ; wait *= 2, n++) {
+    const res = await fetch(OVERPASS[n % 2], {
+      method: 'POST',
+      headers: { 'User-Agent': 'city-map-research/1.0' },
+      body: new URLSearchParams({ data: `[out:json][timeout:60];${query}` }),
+      signal: AbortSignal.timeout(TIMEOUT),
+    }).catch(e => new Response(e.message, { status: 599 }));
+    // Об ошибке Overpass может сообщить и при статусе 200: в поле remark или XML-страницей
+    const text = await res.text();
+    const json = text.startsWith('{') ? JSON.parse(text) : null;
+    if (res.ok && json && !json.remark) return json.elements;
+    const reason = json?.remark ?? text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 200);
+    if (wait > MAX_WAIT) throw new Error(`Overpass ${res.status}: ${reason}`);
+    console.log(`Overpass ${res.status}, пауза ${wait / 1000} с: ${reason}`);
+    await sleep(wait);
+  }
+});
+
+// Склеивает линии границы OSM в замкнутые кольца
+function rings(members, role) {
+  const ways = members.filter(m => m.type === 'way' && m.role === role)
+    .map(m => m.geometry.map(p => [p.lon, p.lat]));
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const out = [];
+  while (ways.length) {
+    const ring = ways.pop();
+    while (!same(ring[0], ring.at(-1))) {
+      const i = ways.findIndex(w => same(w[0], ring.at(-1)) || same(w.at(-1), ring.at(-1)));
+      assert(i >= 0, 'разорванная граница');
+      const [w] = ways.splice(i, 1);
+      ring.push(...(same(w[0], ring.at(-1)) ? w : w.reverse()).slice(1));
+    }
+    out.push([ring]);
+  }
+  return out;
+}
+
+function toPolygon(rel) {
+  const outer = turf.multiPolygon(rings(rel.members, 'outer'));
+  const inner = rings(rel.members, 'inner');
+  return inner.length ? turf.difference(fc([outer, turf.multiPolygon(inner)])) : outer;
+}
+
+const union = list => (list.length > 1 ? turf.union(fc(list)) : list[0]);
+
+// turf.buffer на некоторых контурах вырезает куски, поэтому проверяем расстояние от каждой точки зоны
+// до города и при сбое пробуем другую детализацию
+function buffer(shape, km, name) {
+  const border = turf.simplify(shape, { tolerance: 0.0003 });
+  for (const tolerance of [0.0003, 0.0005, 0.0008, 0.0002, 0.001]) {
+    const zone = turf.buffer(turf.simplify(shape, { tolerance }), km, { units: 'kilometers', steps: 32 });
+    if (turf.coordAll(zone).every(p => Math.abs(turf.pointToPolygonDistance(p, border) - km) < 0.15)) return zone;
+  }
+  throw new Error(`${name}: не удалось построить зону ${km} км`);
+}
+
+// --- Контуры ---
+const names = CITIES.flatMap(c => c.units.map(u => u[0]));
+const [relations, country] = await Promise.all([
+  overpass(`relation[boundary=administrative][admin_level=8]["name:prefix"=miasto][name~"^(${names.join('|')})$"](${BBOX});out geom;`),
+  overpass('relation(49715);out geom;'),
+]);
+const poland = turf.simplify(toPolygon(country[0]), { tolerance: 0.001 });
+
+// У части городов в OSM размечена только городская гмина, её граница совпадает с городом
+const missing = CITIES.flatMap(c => c.units).filter(([name]) => !relations.some(r => r.tags.name === name));
+if (missing.length) {
+  relations.push(...await overpass(`relation[boundary=administrative][admin_level=7]["teryt:terc"~"^(${missing.map(u => u[1]).join('|')})$"](${BBOX});out geom;`));
+}
+
+const outline = {};
+for (const name of names) {
+  const found = relations.filter(r => r.tags.name === name);
+  assert.equal(found.length, 1, `${name}: контуров ${found.length}`);
+  outline[name] = toPolygon(found[0]);
+}
+
+// Границы приморских городов заходят далеко в море (у Гданьска это половина площади), зона нужна от суши
+const coast = await cached('land', async () => {
+  const res = await fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson');
+  if (!res.ok) throw new Error(`Контур суши: ${res.status}`);
+  const parts = (await res.json()).features.map(f => turf.bboxClip(f, [13.5, 53.3, 20.5, 55.2]).geometry);
+  return turf.multiPolygon(parts.flatMap(g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)).filter(p => p.length));
+});
+const seaside = {};
+for (const name of ['Gdańsk', 'Gdynia', 'Sopot', 'Świnoujście', 'Kołobrzeg']) {
+  outline[name] = turf.intersect(fc([outline[name], coast]));
+  seaside[name] = true;
+}
+
+// --- Объекты OSM ---
+const poi = {
+  hospitals: t => t.amenity === 'hospital',
+  universities: t => t.amenity === 'university',
+  schools: t => t.amenity === 'school',
+  malls: t => t.shop === 'mall',
+  stations: t => t.railway === 'station' && t.station !== 'subway',
+};
+// Только прямоугольники городов, пачками по очереди: запрос на всю страну серверы не выдерживают
+async function loadPoints() {
+  const found = new Map();
+  for (let i = 0; i < names.length; i += 10) {
+    const parts = names.slice(i, i + 10).map(name => {
+      const [w, s, e, n] = turf.bbox(outline[name]).map(v => v.toFixed(4));
+      const box = `(${s},${w},${n},${e})`;
+      return `nwr[amenity~"^(hospital|university|school)$"]${box};nwr[shop=mall]${box};nwr[railway=station]${box};`;
+    });
+    for (const e of await overpass(`(${parts.join('')});out tags center;`)) {
+      found.set(e.type + e.id, { tags: e.tags, at: [e.lon ?? e.center.lon, e.lat ?? e.center.lat] });
+    }
+  }
+  return [...found.values()];
+}
+
+// --- Магазины ---
+// Списки с сайтов сетей, собранные проектом All The Places (лицензия CC0): [сеть, файл]
+const CHAINS = [
+  ['Żabka', 'zabka_pl'], ['Biedronka', 'biedronka_pl'], ['Lidl', 'lidl_pl'], ['Dino', 'dino_pl'], ['Kaufland', 'kaufland'],
+  ['Netto', 'netto_salling'], ['Aldi', 'aldi_nord_pl'], ['Auchan', 'auchan_pl'], ['Carrefour', 'carrefour_pl'],
+  ['Stokrotka', 'stokrotka_pl'], ['POLOmarket', 'polomarket_pl'], ['Lewiatan', 'lewiatan_pl'],
+  ['Delikatesy Centrum', 'delikatesy_centrum_pl'], ['Topaz', 'topaz_pl'],
+];
+
+// Государственный геокодер GUGiK: у части магазинов в списках есть только адрес
+async function geocode(p) {
+  const city = p['addr:city'].replace('Wlkp.', 'Wielkopolski');
+  // Номер иногда записан прямо в улице; в сёлах вместо улицы стоит название села
+  const [, name, tail] = p['addr:street'].match(/^(.*?)(?:\s+(\d+\S*))?$/);
+  const number = p['addr:housenumber'] ?? tail ?? '';
+  const street = p['addr:housenumber'] ? p['addr:street'] : name;
+  for (const n of new Set([number, number.split(/[/,\- ]/)[0], number.match(/^\d+/)?.[0]])) {
+    if (!n) continue;
+    const address = street === p['addr:city'] ? `${city} ${n}` : `${city}, ${street} ${n}`;
+    const { results } = await cached(`gugik ${address}`, async () => {
+      const res = await fetch(`https://services.gugik.gov.pl/uug/?request=GetAddress&srid=4326&address=${encodeURIComponent(address)}`, { signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new Error(`GUGiK: ${res.status}`);
+      const text = await res.text();
+      if (text.startsWith('{')) return JSON.parse(text);
+      console.log(`GUGiK не понял адрес «${address}»: ${text.slice(0, 60)}`);
+      return {};
+    });
+    // Первые две цифры индекса отсекают одноимённые города
+    const hit = Object.values(results ?? {}).find(r => r.code?.slice(0, 2) === p['addr:postcode']?.slice(0, 2));
+    if (hit) return [Number(hit.x), Number(hit.y)];
+  }
+  return null;
+}
+
+const loadChain = ([chain, file]) => cached(`chain ${file}`, async () => {
+  const res = await fetch(`https://data.alltheplaces.xyz/runs/latest/output/${file}.geojson`, { signal: AbortSignal.timeout(TIMEOUT) });
+  if (!res.ok) throw new Error(`All The Places, ${file}: ${res.status}`);
+  const features = (await res.json()).features.filter(f => (f.properties['addr:country'] ?? 'PL') === 'PL');
+  const places = features.filter(f => f.geometry).map(f => f.geometry.coordinates);
+  const queue = features.filter(f => !f.geometry && f.properties['addr:street']);
+  const total = queue.length;
+  let lost = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let f; (f = queue.shift());) {
+      const at = await geocode(f.properties);
+      if (at) places.push(at); else lost++;
+    }
+  }));
+  if (total) console.log(`${chain}: без координат ${total}, по адресу не найдено ${lost}`);
+  return [...new Map(places.map(p => [p.map(v => v.toFixed(5)).join(), p])).values()];
+});
+const loadShops = async () => (await Promise.all(CHAINS.map(async c => (await loadChain(c)).map(at => ({ chain: c[0], at }))))).flat();
+
+// --- GUS ---
+let slot = 0; // не чаще одного запроса в 150 мс: у GUS лимит на секунду
+async function bdl(path) {
+  return cached(`bdl ${path}`, async () => {
+    const start = Math.max(Date.now(), slot);
+    slot = start + 150;
+    await sleep(start - Date.now());
+    const res = await fetch(`https://bdl.stat.gov.pl/api/v1/${path}`, { headers: { 'X-ClientId': process.env.BDL_KEY } });
+    const json = await res.json();
+    if (!res.ok || json.errorResult) throw new Error(`GUS ${path}: ${json.errorResult ?? res.status}`);
+    return json;
+  });
+}
+
+async function variable(subject, test) {
+  const { results } = await bdl(`variables?subject-id=${subject}&format=json&page-size=100`);
+  const found = results.filter(v => test([v.n1, v.n2, v.n3, v.n4].filter(Boolean).join(' | ')));
+  assert.equal(found.length, 1, `${subject}: нужен один показатель, есть: ${results.map(v => `${v.id} ${v.n1} | ${v.n2 ?? ''}`).join('; ')}`);
+  return found[0].id;
+}
+
+async function unitId(name, teryt) {
+  const { results } = await bdl(`units/search?name=${encodeURIComponent(name)}&level=6&format=json&page-size=100`);
+  const unit = results.find(u => u.id.slice(2, 4) + u.id.slice(7) === teryt);
+  assert(unit, `${name}: нет в GUS`);
+  return unit;
+}
+
+async function series(unit, id) {
+  const now = new Date().getFullYear();
+  const years = Array.from({ length: YEARS + 1 }, (_, i) => `year=${now - i}`).join('&');
+  const { results } = await bdl(`data/by-unit/${unit}?var-id=${id}&${years}&format=json&page-size=100`);
+  return (results[0]?.values ?? []).map(v => [Number(v.year), v.val]).sort((a, b) => a[0] - b[0]);
+}
+
+let vars;
+if (process.env.BDL_KEY) {
+  const population = await bdl('variables/72305?format=json');
+  assert(/ogółem/.test(population.n1), `72305 не население: ${JSON.stringify(population)}`);
+  const all = s => s.split(' | ').every(p => p === 'ogółem');
+  vars = {
+    population: 72305,
+    unemployment: await variable('P2392', all),
+    wage: await variable('P2497', s => /^ogółem/.test(s)),
+    price: await variable('P3788', all),
+  };
+} else console.log('BDL_KEY не задан: показателей GUS не будет');
+
+async function gus(city) {
+  if (!vars) return { population: null, unemployment: null, wage: null, price: null };
+  const units = await Promise.all(city.units.map(u => unitId(...u)));
+  const byUnit = await Promise.all(units.map(u => series(u.id, vars.population)));
+  const population = byUnit[0]
+    .filter(([y]) => byUnit.every(s => s.some(p => p[0] === y)))
+    .map(([y]) => [y, byUnit.reduce((sum, s) => sum + s.find(p => p[0] === y)[1], 0)]);
+  // Сверяем контур OSM с официальной площадью (показатель 1, га); у приморских городов GUS считает и воду
+  if (!seaside[city.units[0][0]]) {
+    const [year, hectares] = (await series(units[0].id, 1)).at(-1);
+    const official = hectares / 100;
+    const ours = turf.area(outline[city.units[0][0]]) / 1e6;
+    // Если город расширился позже последнего года GUS, сравнивать не с чем
+    assert(city.since > year || Math.abs(ours / official - 1) < 0.05, `${city.name}: площадь ${ours.toFixed(1)} км², по GUS ${official} км²`);
+  }
+  // parentId не годится: у города в городско-сельской гмине это гмина, а не повят
+  const county = `${units[0].id.slice(0, 9)}000`;
+  const last = async id => (await series(county, id)).at(-1) ?? null;
+  return { population, unemployment: await last(vars.unemployment), wage: await last(vars.wage), price: await last(vars.price) };
+}
+
+// В 2020 году GUS пересчитал население по переписи, и ряд скачет (Wrocław +4,8 % за год).
+// Поэтому сравниваем только годы с 2020-го.
+function trend(population) {
+  const first = population?.find(([y]) => y === 2020);
+  const last = population?.at(-1);
+  if (!first || first === last) return null;
+  const pct = Math.round((last[1] / first[1] - 1) * 1000) / 10;
+  return { from: 2020, pct, status: pct > 1.5 ? 'up' : pct >= -1.5 ? 'flat' : pct >= -5 ? 'down' : 'fast' };
+}
+assert.deepEqual(trend([[2015, 50], [2020, 100], [2025, 102]]), { from: 2020, pct: 2, status: 'up' });
+assert.equal(trend([[2020, 1000], [2025, 985]]).status, 'flat');
+assert.equal(trend([[2020, 100], [2025, 95]]).status, 'down');
+assert.equal(trend([[2020, 100], [2025, 94]]).status, 'fast');
+assert.equal(trend(null), null);
+
+// --- Сборка ---
+const [shops, points, ...allStats] = await Promise.all([
+  loadShops().catch(e => { console.warn(`МАГАЗИНОВ НЕ БУДЕТ, повторите сборку позже: ${e.message}`); return null; }),
+  loadPoints().catch(e => { console.warn(`ИНФРАСТРУКТУРЫ НЕ БУДЕТ, повторите сборку позже: ${e.message}`); return null; }),
+  ...CITIES.map(gus),
+]);
+const shopCities = new Map(); // магазин → города, в чью зелёную зону он попал
+const cities = [], zones = [], greens = [], yellows = [];
+const nearest = (from, list) => list
+  .map(([name, lon, lat]) => ({ name, km: Math.round(turf.distance(from, [lon, lat])) }))
+  .sort((a, b) => a.km - b.km)[0];
+const centers = Object.fromEntries(CITIES.map(c => [c.id, turf.centerOfMass(outline[c.units[0][0]]).geometry.coordinates]));
+const bigCities = CITIES.filter(c => c.tier === 'big');
+
+for (const [i, city] of CITIES.entries()) {
+  const shape = union(city.units.map(u => outline[u[0]]));
+  const [near, far] = KM[city.tier];
+  const base = turf.simplify(shape, { tolerance: 0.0003 });
+  const clip = km => {
+    const zone = turf.intersect(fc([buffer(shape, km, city.name), poland]));
+    return city.exclude ? turf.difference(fc([zone, turf.polygon([city.exclude])])) : zone;
+  };
+  const green = clip(near);
+  const wide = clip(far);
+  const yellow = turf.difference(fc([wide, green]));
+  const [lon, lat] = centers[city.id];
+
+  const outside = turf.difference(fc([shape, green]));
+  assert(!outside || turf.area(outside) < 2e5, `${city.name}: город выходит за зелёную зону`);
+  const overlap = turf.intersect(fc([green, yellow]));
+  assert(!overlap || turf.area(overlap) < 5e4, `${city.name}: зоны пересекаются`);
+
+  for (const [zone, g] of [['city', base], ['green', green], ['yellow', yellow]]) {
+    zones.push(turf.feature(g.geometry, { id: city.id, zone }));
+  }
+  greens.push(green);
+  yellows.push(wide);
+
+  const local = points?.filter(p => turf.booleanPointInPolygon(p.at, shape));
+  const count = Object.fromEntries(Object.entries(poi).map(([key, test]) => [key, local ? local.filter(p => test(p.tags)).length : null]));
+  const chains = {}; // сеть → [в городе, в зелёной зоне за городом]
+  for (const shop of shops ?? []) {
+    if (!turf.booleanPointInPolygon(shop.at, green)) continue;
+    shopCities.set(shop, [...(shopCities.get(shop) ?? []), city.id]);
+    chains[shop.chain] ??= [0, 0];
+    chains[shop.chain][turf.booleanPointInPolygon(shop.at, shape) ? 0 : 1]++;
+  }
+  const { Żabka: [cityShops, suburb] = [0, 0], ...others } = chains;
+  const stats = allStats[i];
+  cities.push({
+    id: city.id, name: city.name, ru: RU[city.id][0], alt: RU[city.id].slice(1), tier: city.tier, lon, lat,
+    nature: city.nature, since: city.since, resort: city.resort, includes: city.includes, nearby: city.nearby,
+    statUnit: city.units[0][0],
+    landArea: seaside[city.units[0][0]],
+    area: Math.round(turf.area(shape) / 1e5) / 10,
+    ...stats, trend: trend(stats.population),
+    hospitals: count.hospitals,
+    schools: count.schools,
+    universities: count.universities,
+    malls: count.malls,
+    station: local ? count.stations > 0 : null,
+    shops: shops && { city: cityShops, suburb },
+    groceries: shops && Object.fromEntries(CHAINS.map(c => c[0]).filter(n => others[n]).map(n => [n, others[n]])),
+    airport: nearest([lon, lat], AIRPORTS),
+    bigCity: city.tier === 'big' ? null
+      : nearest([lon, lat], bigCities.map(b => [b.name, ...centers[b.id]])),
+    bounds: turf.bbox(wide).map(n => Math.round(n * 1e4) / 1e4),
+  });
+}
+
+// Индекс Жабки: магазинов на жителя, 100 = среднее по всем нашим городам
+if (shops && vars) {
+  const people = c => c.population.at(-1)[1];
+  const sum = f => cities.reduce((s, c) => s + f(c), 0);
+  const average = sum(c => c.shops.city) / sum(people);
+  for (const c of cities) c.shops.index = Math.round((c.shops.city / people(c) / average) * 100);
+}
+writeFileSync(new URL('data/shops.geojson', root), JSON.stringify(turf.truncate(
+  fc([...shopCities].map(([s, ids]) => turf.point(s.at, { chain: s.chain, cities: ids }))), { precision: 5 })));
+
+const allGreen = union(greens);
+zones.push(turf.feature(allGreen.geometry, { id: 'all', zone: 'green' }));
+zones.push(turf.feature(turf.difference(fc([union(yellows), allGreen])).geometry, { id: 'all', zone: 'yellow' }));
+
+assert.equal(cities.length, 46);
+writeFileSync(new URL('data/cities.json', root), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), cities }, null, 1));
+writeFileSync(new URL('data/zones.geojson', root), JSON.stringify(turf.truncate(fc(zones), { precision: 4 })));
+console.table(cities.map(({ name, area, hospitals, schools, universities, malls, station, airport, population, trend, unemployment, wage, price, shops }) =>
+  ({ name, area, hospitals, schools, universities, malls, station, airport: `${airport.name} ${airport.km}`, pop: population?.at(-1)?.join(':'), trend: trend?.pct, unemp: unemployment?.join(':'), wage: wage?.join(':'), price: price?.join(':'), shops: shops && `${shops.index}: ${shops.city}+${shops.suburb}` })));
