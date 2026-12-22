@@ -22,7 +22,7 @@ const byId = Object.fromEntries(cities.map(c => [c.id, c]));
 
 let selected = byId[location.hash.slice(1)] ?? null;
 let showAll = false;
-let showShops = true;
+let showShops = false;
 let showGroceries = false;
 const CHAIN_COLORS = { Biedronka: '#d4213d', Lidl: '#1f5fd0', Dino: '#8a3fc7', Kaufland: '#0b8a9e', Netto: '#e8710a' };
 const OTHER_COLOR = '#6b7280';
