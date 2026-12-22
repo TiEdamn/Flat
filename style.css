@@ -82,6 +82,8 @@ header button { flex: none; width: 40px; padding: 0; }
 .note { font-size: 13px; color: var(--muted); }
 
 .card { top: 16px; right: 16px; width: 340px; max-height: calc(100dvh - 60px); overflow-y: auto; }
+.card { scroll-padding-top: 90px; }
+.card header { position: sticky; top: -16px; z-index: 1; margin: -16px -16px 0; padding: 16px 16px 12px; background: var(--solid); border-bottom: 1px solid var(--line); }
 .kind { color: var(--muted); }
 .trend { font-weight: 600; }
 .trend.up { color: var(--good); }
