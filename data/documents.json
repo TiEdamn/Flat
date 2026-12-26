@@ -1,37 +1,57 @@
 {
   "updated": "2026-12-26",
   "period": "решения 01.01–09.12.2026",
-  "note": "Заявление на ПМЖ подают онлайн через MOS, в ужонд едут на отпечатки: место и дату укажут в вызове. Срок по закону для ПМЖ приостановлен до 04.03.2027, ориентируйтесь на средний. Для ДП и гражданства средних сроков по городам нет.",
+  "note": "Заявление на ПМЖ подают онлайн через MOS, в ужонд едут на отпечатки: место и дату укажут в вызове. Срок по закону для ПМЖ приостановлен до 04.03.2027, ориентируйтесь на средний. Официальных средних по ДП и гражданству нет, поэтому сроки взяты из отзывов людей: чем их меньше, тем осторожнее с цифрой.",
   "regions": [
-    { "name": "Dolnośląskie", "stayDays": 387, "offices": [
+    { "name": "Dolnośląskie", "stayDays": 387,
+      "dpWait": { "time": "обычно 2 недели", "basis": "37 отзывов, июнь–декабрь 2026: почти все за 8–20 дней" },
+      "citizenshipWait": { "time": "около 2 лет", "basis": "ответ ужонда от 05.11.2026 и 5 решений за 16–30 месяцев" },
+      "offices": [
       { "cities": ["wroclaw"], "dp": "Wrocław", "stay": "Wrocław", "citizenship": "Wrocław" },
       { "cities": ["legnica", "lubin", "glogow"], "dp": "Legnica", "stay": "Wrocław", "citizenship": "Wrocław" },
       { "cities": ["walbrzych", "swidnica", "klodzko"], "dp": "Wałbrzych", "stay": "Wrocław", "citizenship": "Wrocław" },
       { "cities": ["jelenia-gora"], "dp": "Jelenia Góra", "stay": "Wrocław", "citizenship": "Wrocław" }
     ] },
-    { "name": "Wielkopolskie", "stayDays": 229, "offices": [
+    { "name": "Wielkopolskie", "stayDays": 229,
+      "dpWait": { "time": "1–2 месяца", "basis": "4 отзыва, апрель–июль 2026" },
+      "citizenshipWait": { "time": "3–6 месяцев", "basis": "4 отзыва, май–декабрь 2026" },
+      "offices": [
       { "cities": ["poznan", "gniezno"], "dp": "Poznań", "stay": "Poznań", "citizenship": "Poznań" },
       { "cities": ["kalisz", "ostrow"], "dp": "Kalisz", "stay": "Poznań или Kalisz", "citizenship": "Poznań" },
       { "cities": ["konin"], "dp": "Konin", "stay": "Poznań или Konin", "citizenship": "Poznań" },
       { "cities": ["leszno"], "dp": "Leszno", "stay": "Poznań или Leszno", "citizenship": "Poznań" },
       { "cities": ["pila"], "dp": "Piła", "stay": "Poznań или Piła", "citizenship": "Poznań" }
     ] },
-    { "name": "Pomorskie", "stayDays": 416, "offices": [
-      { "cities": ["trojmiasto", "tczew", "chojnice", "koscierzyna"], "dp": "Gdańsk", "stay": "Gdańsk", "citizenship": "Gdańsk" },
+    { "name": "Pomorskie", "stayDays": 416,
+      "dpWait": { "time": "около месяца", "basis": "5 отзывов, май–сентябрь 2026" },
+      "citizenshipWait": { "time": "7–9 месяцев", "basis": "сводка отзывов, ноябрь–декабрь 2026; со штрафами 12–18" },
+      "offices": [
+      { "cities": ["trojmiasto", "tczew", "chojnice", "koscierzyna"], "dp": "Gdańsk, подача почтой", "stay": "Gdańsk", "citizenship": "Gdańsk" },
       { "cities": ["slupsk"], "dp": "Słupsk", "stay": "Gdańsk или Słupsk", "citizenship": "Gdańsk" }
     ] },
-    { "name": "Śląskie", "stayDays": 446, "offices": [
+    { "name": "Śląskie", "stayDays": 446,
+      "dpWait": { "time": "около 3 недель", "basis": "1 отзыв, Bielsko-Biała, июль 2026" },
+      "citizenshipWait": { "time": "6–9 месяцев", "basis": "2 отзыва: Katowice 6, Bielsko-Biała обещают 9" },
+      "offices": [
       { "cities": ["katowice", "rybnik", "zory", "jastrzebie-zdroj", "raciborz"], "dp": "Katowice, лучше уточнить", "stay": "Katowice", "citizenship": "Katowice" },
-      { "cities": ["bielsko-biala", "cieszyn", "zywiec"], "dp": "Bielsko-Biała, лучше уточнить", "stay": "Bielsko-Biała", "citizenship": "Bielsko-Biała" }
+      { "cities": ["bielsko-biala", "cieszyn", "zywiec"], "dp": "Bielsko-Biała", "stay": "Bielsko-Biała", "citizenship": "Bielsko-Biała" }
     ] },
-    { "name": "Małopolskie", "stayDays": 187, "offices": [
+    { "name": "Małopolskie", "stayDays": 187,
+      "dpWait": { "time": "3–5 недель", "basis": "3 отзыва, май–ноябрь 2026" },
+      "citizenshipWait": { "time": "6–10 месяцев", "basis": "10 отзывов, июль–декабрь 2026" },
+      "offices": [
       { "cities": ["krakow", "zakopane"], "dp": "почтой в Nowy Sącz", "stay": "Kraków", "citizenship": "Kraków" }
     ] },
-    { "name": "Zachodniopomorskie", "stayDays": 414, "offices": [
-      { "cities": ["szczecin", "stargard", "swinoujscie"], "dp": "Szczecin, лучше уточнить", "stay": "Szczecin", "citizenship": "Szczecin" },
+    { "name": "Zachodniopomorskie", "stayDays": 414,
+      "dpWait": { "time": "до месяца", "basis": "1 отзыв, октябрь 2026" },
+      "citizenshipWait": { "time": "4–6 месяцев", "basis": "2 отзыва, июнь–сентябрь 2026" },
+      "offices": [
+      { "cities": ["szczecin", "stargard", "swinoujscie"], "dp": "Szczecin", "stay": "Szczecin", "citizenship": "Szczecin" },
       { "cities": ["koszalin", "kolobrzeg", "szczecinek", "walcz"], "dp": "Koszalin, лучше уточнить", "stay": "Szczecin или Koszalin", "citizenship": "Koszalin" }
     ] },
-    { "name": "Kujawsko-Pomorskie", "stayDays": 195, "offices": [
+    { "name": "Kujawsko-Pomorskie", "stayDays": 195,
+      "citizenshipWait": { "time": "около 2 месяцев", "basis": "1 отзыв, сентябрь 2026" },
+      "offices": [
       { "cities": ["bydgoszcz", "torun", "grudziadz", "inowroclaw"], "dp": "Bydgoszcz", "stay": "Bydgoszcz", "citizenship": "Bydgoszcz" }
     ] },
     { "name": "Lubuskie", "stayDays": 170, "offices": [

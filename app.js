@@ -175,11 +175,12 @@ function documentRows(c) {
   const region = documents.regions.find(r => r.offices.some(o => o.cities.includes(c.id)));
   if (!region) return '';
   const { dp, stay, citizenship } = region.offices.find(o => o.cities.includes(c.id));
+  const wait = (place, w, law) => w ? [`${place}, ${w.time}`, `${w.basis}; ${law}`] : [place, `${law}, надёжных отзывов нет`];
   return `<h3>Документы: где и сколько ждать</h3>
     <dl class="facts">
-      ${row('ДП (проездной)', dp, 'по закону до 1 месяца')}
+      ${row('ДП (проездной)', ...wait(dp, region.dpWait, 'по закону до 1 месяца'))}
       ${row('ПМЖ', `${stay}, ${region.stayDays} дней`, 'средний срок; по закону 6 месяцев')}
-      ${row('Гражданство', citizenship, 'по закону 6 месяцев, на практике часто 9–12')}
+      ${row('Гражданство', ...wait(citizenship, region.citizenshipWait, 'по закону 6 месяцев'))}
     </dl>
     <p class="note docs">${documents.note}</p>`;
 }
@@ -264,7 +265,7 @@ function showCard() {
     <h3>Природа</h3><p>${c.nature}</p>
     ${c.includes ? `<h3>Состав</h3><p>${c.includes.join(', ')}</p>` : ''}
     ${c.nearby ? `<h3>Соседи по агломерации</h3><p>${c.nearby.join(', ')}</p>` : ''}
-    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), проверено ${documents.updated.split('-').reverse().join('.')}. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${updated.split('-').reverse().join('.')}.</footer>`;
+    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), сроки ДП и гражданства по отзывам в Telegram и Threads, проверено ${documents.updated.split('-').reverse().join('.')}. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${updated.split('-').reverse().join('.')}.</footer>`;
   $('card').scrollTop = 0;
   showGroceryRows();
   if ($('shops')) $('shops').onclick = e => {
