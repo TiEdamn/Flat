@@ -10,9 +10,9 @@ const load = async url => {
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 };
-let updated, cities, zones, shops;
+let updated, cities, zones, shops, documents;
 try {
-  [{ updated, cities }, zones, shops] = await Promise.all(['cities.json', 'zones.geojson', 'shops.geojson'].map(f => load(`data/${f}`)));
+  [{ updated, cities }, zones, shops, documents] = await Promise.all(['cities.json', 'zones.geojson', 'shops.geojson', 'documents.json'].map(f => load(`data/${f}`)));
 } catch (e) {
   $('card').hidden = false;
   $('card').textContent = 'Не удалось загрузить данные карты. Обновите страницу.';
@@ -171,6 +171,19 @@ function chart(points) {
 const found = n => (n === null ? none : n || 'не найдены');
 const row = (name, value, note = '') => `<div><dt>${name}</dt><dd>${value}${note && `<small>${note}</small>`}</dd></div>`;
 
+function documentRows(c) {
+  const region = documents.regions.find(r => r.offices.some(o => o.cities.includes(c.id)));
+  if (!region) return '';
+  const { dp, stay, citizenship } = region.offices.find(o => o.cities.includes(c.id));
+  return `<h3>Документы: где и сколько ждать</h3>
+    <dl class="facts">
+      ${row('ДП (проездной)', dp, 'по закону до 1 месяца')}
+      ${row('ПМЖ', `${stay}, ${region.stayDays} дней`, 'средний срок; по закону 6 месяцев')}
+      ${row('Гражданство', citizenship, 'по закону 6 месяцев, на практике часто 9–12')}
+    </dl>
+    <p class="note docs">${documents.note}</p>`;
+}
+
 function shopRows(c) {
   if (!c.shops) return '';
   const { index, city, suburb } = c.shops;
@@ -232,6 +245,7 @@ function showCard() {
       ${row('Средняя зарплата, брутто', ...stat(c.wage && [c.wage[0], Math.round(c.wage[1])], 'zł'))}
       ${row('Квартиры, цена за м²', ...stat(c.price, 'zł'))}
     </dl>
+    ${documentRows(c)}
     <h3>Инфраструктура в городе</h3>
     <dl class="facts">
       ${row('Больницы и их корпуса', found(c.hospitals))}
@@ -250,7 +264,7 @@ function showCard() {
     <h3>Природа</h3><p>${c.nature}</p>
     ${c.includes ? `<h3>Состав</h3><p>${c.includes.join(', ')}</p>` : ''}
     ${c.nearby ? `<h3>Соседи по агломерации</h3><p>${c.nearby.join(', ')}</p>` : ''}
-    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${updated.split('-').reverse().join('.')}.</footer>`;
+    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), проверено ${documents.updated.split('-').reverse().join('.')}. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${updated.split('-').reverse().join('.')}.</footer>`;
   $('card').scrollTop = 0;
   showGroceryRows();
   if ($('shops')) $('shops').onclick = e => {

@@ -114,7 +114,7 @@ header button { flex: none; width: 40px; padding: 0; }
   .legend { grid-template-columns: auto auto; gap: 6px; }
   .legend dt { font-size: 12px; white-space: nowrap; }
   .legend dt::before { margin-right: 5px; }
-  .legend dd, .note { display: none; }
+  .legend dd, .note:not(.docs) { display: none; }
   h1 { font-size: 16px; align-self: center; }
   input { font-size: 16px; }
   #search { position: static; }

@@ -1,0 +1,44 @@
+{
+  "updated": "2026-12-26",
+  "period": "решения 01.01–09.12.2026",
+  "note": "Заявление на ПМЖ подают онлайн через MOS, в ужонд едут на отпечатки: место и дату укажут в вызове. Срок по закону для ПМЖ приостановлен до 04.03.2027, ориентируйтесь на средний. Для ДП и гражданства средних сроков по городам нет.",
+  "regions": [
+    { "name": "Dolnośląskie", "stayDays": 387, "offices": [
+      { "cities": ["wroclaw"], "dp": "Wrocław", "stay": "Wrocław", "citizenship": "Wrocław" },
+      { "cities": ["legnica", "lubin", "glogow"], "dp": "Legnica", "stay": "Wrocław", "citizenship": "Wrocław" },
+      { "cities": ["walbrzych", "swidnica", "klodzko"], "dp": "Wałbrzych", "stay": "Wrocław", "citizenship": "Wrocław" },
+      { "cities": ["jelenia-gora"], "dp": "Jelenia Góra", "stay": "Wrocław", "citizenship": "Wrocław" }
+    ] },
+    { "name": "Wielkopolskie", "stayDays": 229, "offices": [
+      { "cities": ["poznan", "gniezno"], "dp": "Poznań", "stay": "Poznań", "citizenship": "Poznań" },
+      { "cities": ["kalisz", "ostrow"], "dp": "Kalisz", "stay": "Poznań или Kalisz", "citizenship": "Poznań" },
+      { "cities": ["konin"], "dp": "Konin", "stay": "Poznań или Konin", "citizenship": "Poznań" },
+      { "cities": ["leszno"], "dp": "Leszno", "stay": "Poznań или Leszno", "citizenship": "Poznań" },
+      { "cities": ["pila"], "dp": "Piła", "stay": "Poznań или Piła", "citizenship": "Poznań" }
+    ] },
+    { "name": "Pomorskie", "stayDays": 416, "offices": [
+      { "cities": ["trojmiasto", "tczew", "chojnice", "koscierzyna"], "dp": "Gdańsk", "stay": "Gdańsk", "citizenship": "Gdańsk" },
+      { "cities": ["slupsk"], "dp": "Słupsk", "stay": "Gdańsk или Słupsk", "citizenship": "Gdańsk" }
+    ] },
+    { "name": "Śląskie", "stayDays": 446, "offices": [
+      { "cities": ["katowice", "rybnik", "zory", "jastrzebie-zdroj", "raciborz"], "dp": "Katowice, лучше уточнить", "stay": "Katowice", "citizenship": "Katowice" },
+      { "cities": ["bielsko-biala", "cieszyn", "zywiec"], "dp": "Bielsko-Biała, лучше уточнить", "stay": "Bielsko-Biała", "citizenship": "Bielsko-Biała" }
+    ] },
+    { "name": "Małopolskie", "stayDays": 187, "offices": [
+      { "cities": ["krakow", "zakopane"], "dp": "почтой в Nowy Sącz", "stay": "Kraków", "citizenship": "Kraków" }
+    ] },
+    { "name": "Zachodniopomorskie", "stayDays": 414, "offices": [
+      { "cities": ["szczecin", "stargard", "swinoujscie"], "dp": "Szczecin, лучше уточнить", "stay": "Szczecin", "citizenship": "Szczecin" },
+      { "cities": ["koszalin", "kolobrzeg", "szczecinek", "walcz"], "dp": "Koszalin, лучше уточнить", "stay": "Szczecin или Koszalin", "citizenship": "Koszalin" }
+    ] },
+    { "name": "Kujawsko-Pomorskie", "stayDays": 195, "offices": [
+      { "cities": ["bydgoszcz", "torun", "grudziadz", "inowroclaw"], "dp": "Bydgoszcz", "stay": "Bydgoszcz", "citizenship": "Bydgoszcz" }
+    ] },
+    { "name": "Lubuskie", "stayDays": 170, "offices": [
+      { "cities": ["gorzow", "zielona-gora"], "dp": "Gorzów Wielkopolski", "stay": "Gorzów Wielkopolski", "citizenship": "Gorzów Wielkopolski" }
+    ] },
+    { "name": "Opolskie", "stayDays": 585, "offices": [
+      { "cities": ["opole", "kedzierzyn-kozle", "nysa"], "dp": "Opole", "stay": "Opole", "citizenship": "Opole" }
+    ] }
+  ]
+}
