@@ -238,7 +238,6 @@ if (process.env.BDL_KEY) {
     population: 72305,
     unemployment: await variable('P2392', all),
     wage: await variable('P2497', s => /^ogółem/.test(s)),
-    price: await variable('P3788', all),
     forest: await variable('P1591', s => /^lesistość/.test(s)),
     parks: await variable('P3303', s => /^udział parków/.test(s)),
     nursery: await variable('P3227', s => /^miejsca w żłobkach i klubach/.test(s)),
@@ -251,7 +250,7 @@ if (process.env.BDL_KEY) {
 } else console.log('BDL_KEY не задан: показателей GUS не будет');
 
 async function gus(city) {
-  if (!vars) return { population: null, unemployment: null, wage: null, price: null, forest: null, parks: null, nursery: null, preschool: null, clinics: null, doctors: null, crime: null, theft: null };
+  if (!vars) return { population: null, unemployment: null, wage: null, forest: null, parks: null, nursery: null, preschool: null, clinics: null, doctors: null, crime: null, theft: null };
   const units = await Promise.all(city.units.map(u => unitId(...u)));
   const byUnit = await Promise.all(units.map(u => series(u.id, vars.population)));
   const population = byUnit[0]
@@ -282,7 +281,7 @@ async function gus(city) {
     return (await Promise.all(ids.map(u => series(u, id)))).flat().filter(v => v[1]).reduce((a, b) => (a && a[0] >= b[0] ? a : b), null);
   };
   return {
-    population, unemployment: await last(vars.unemployment), wage: await last(vars.wage), price: await last(vars.price), forest: await share(vars.forest), parks: await share(vars.parks),
+    population, unemployment: await last(vars.unemployment), wage: await last(vars.wage), forest: await share(vars.forest), parks: await share(vars.parks),
     nursery: await own(vars.nursery), preschool: await own(vars.preschool), clinics: await own(vars.clinics),
     doctors: await last(vars.doctors), crime: await last(vars.crime), theft: await last(vars.theft),
   };
@@ -394,7 +393,7 @@ async function pool(size, list, run) {
 }
 const cityShape = city => union(city.units.map(u => outline[u[0]]));
 const compare = (op, field, value) => `<fes:${op}><fes:ValueReference>${field}</fes:ValueReference><fes:Literal>${value}</fes:Literal></fes:${op}>`;
-// Прямоугольник везде в порядке «север восток»: так его ждут оба сервера
+// Прямоугольник везде в порядке «север восток»: так его ждёт сервер
 const wfsFilter = (conditions, field, srs, [s, w, n, e]) => `<fes:Filter xmlns:fes="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:nz-core="http://inspire.ec.europa.eu/schemas/nz-core/4.0"><fes:And>${conditions}<fes:BBOX><fes:ValueReference>${field}</fes:ValueReference><gml:Envelope srsName="urn:ogc:def:crs:EPSG::${srs}"><gml:lowerCorner>${s} ${w}</gml:lowerCorner><gml:upperCorner>${n} ${e}</gml:upperCorner></gml:Envelope></fes:BBOX></fes:And></fes:Filter>`;
 const wfs = (url, typeNames, filter, extra) => request(`${url}?${new URLSearchParams({ service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames, count: 5000, filter, ...extra })}`);
 
@@ -412,50 +411,6 @@ const flood = city => cached(`mzp ${city.id}`, async () => {
   const river = inside(/^ID_[RM]2\.1-/), levee = inside(/^ID_[RM]2\.WZ-/);
   const pct = list => (list.length ? round1((turf.area(union(list)) / turf.area(shape)) * 100) : 0);
   return { year100: pct(river), levee: round1(pct([...river, ...levee]) - pct(river)) };
-});
-
-// --- Цены домов ---
-// Реестр сделок отвечает только в координатах EPSG:2180 (метры), поэтому переводим в них зону города
-function toMetres([lon, lat]) {
-  const a = 6378137, f = 1 / 298.257222101, e2 = f * (2 - f), ep = e2 / (1 - e2), rad = Math.PI / 180;
-  const p = lat * rad, t = Math.tan(p) ** 2, c = ep * Math.cos(p) ** 2, A = (lon - 19) * rad * Math.cos(p);
-  const N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2);
-  const M = a * ((1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 ** 2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * p)
-    + (15 * e2 ** 2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * p) - (35 * e2 ** 3 / 3072) * Math.sin(6 * p));
-  return [500000 + 0.9993 * N * (A + (1 - t + c) * A ** 3 / 6 + (5 - 18 * t + t * t + 72 * c - 58 * ep) * A ** 5 / 120),
-    -5300000 + 0.9993 * (M + N * Math.tan(p) * (A * A / 2 + (5 - t + 9 * c + 4 * c * c) * A ** 4 / 24 + (61 - 58 * t + t * t + 600 * c - 330 * ep) * A ** 6 / 720))];
-}
-const HOUSES_FROM = `${lastYear - 2}-12-01`;
-const quantile = (sorted, q) => sorted[Math.round((sorted.length - 1) * q)];
-const ringArea = r => Math.abs(r.reduce((s, [x, y], i) => { const [u, v] = r[(i + 1) % r.length]; return s + x * v - u * y; }, 0) / 2);
-assert.equal(ringArea([[0, 0], [10, 0], [10, 8], [0, 8], [0, 0]]), 80);
-
-// Сделка подходит, если продан целиком один жилой дом с землёй на свободном рынке. Пятно от 40 до 250 м²
-// отсекает сараи и многоэтажки; цены ниже 50 тыс. zł обычно условные
-function houseSales(xml) {
-  const field = (b, k) => b.match(new RegExp(`<ms:${k}[^>]*>(?:<gml:timePosition>)?([^<]*)`))?.[1] ?? '';
-  const deals = Map.groupBy(xml.match(/<ms:budynki .*?<\/ms:budynki>/gs) ?? [], b => field(b, 'TRAN_LOKALNY_ID_IIP'));
-  return [...deals.values()].filter(d => new Set(d.map(b => field(b, 'BUD_ID_BUDYNKU'))).size === 1).map(([b]) => {
-    const numbers = (b.match(/<gml:posList[^>]*>([^<]*)/)?.[1] ?? '').trim().split(/\s+/).map(Number);
-    const ring = Array.from({ length: numbers.length >> 1 }, (_, i) => [numbers[i * 2 + 1], numbers[i * 2]]);
-    return { price: Number(field(b, 'TRAN_CENA_BRUTTO')), area: ringArea(ring), at: ring[0], share: field(b, 'NIER_UDZIAL'), kind: field(b, 'TRAN_RODZAJ_TRANS') };
-  }).filter(d => d.at && d.share === '1/1' && d.kind === 'wolnyRynek' && d.price >= 50000 && d.area >= 40 && d.area <= 250);
-}
-const deal = (id, building, share, side) => `<ms:budynki gml:id="b"><gml:posList>0 0 0 ${side} 10 ${side} 10 0 0 0</gml:posList><ms:TRAN_LOKALNY_ID_IIP>${id}</ms:TRAN_LOKALNY_ID_IIP><ms:BUD_ID_BUDYNKU>${building}</ms:BUD_ID_BUDYNKU><ms:NIER_UDZIAL>${share}</ms:NIER_UDZIAL><ms:TRAN_RODZAJ_TRANS>wolnyRynek</ms:TRAN_RODZAJ_TRANS><ms:TRAN_CENA_BRUTTO>500000</ms:TRAN_CENA_BRUTTO></ms:budynki>`;
-assert.deepEqual(houseSales([deal(1, 'a', '1/1', 9), deal(2, 'a', '1/2', 9), deal(3, 'a', '1/1', 90), deal(4, 'a', '1/1', 9), deal(4, 'b', '1/1', 9)].join('')).map(d => d.area), [90]);
-
-const houses = (city, green) => cached(`rcn ${city.id} ${HOUSES_FROM}`, async () => {
-  const zone = { ...green.geometry, coordinates: turf.clone(green).geometry.coordinates };
-  turf.coordEach(zone, p => { [p[0], p[1]] = toMetres(p); });
-  const [w, s, e, n] = turf.bbox(zone).map(Math.round);
-  const xml = await wfs('https://mapy.geoportal.gov.pl/wss/service/rcn', 'ms:budynki', wfsFilter(
-    compare('PropertyIsEqualTo', 'BUD_RODZAJ', 'mieszkalny') + compare('PropertyIsEqualTo', 'NIER_RODZAJ', 'nieruchomoscGruntowaZabudowana')
-    + compare('PropertyIsGreaterThanOrEqualTo', 'DOK_DATA', HOUSES_FROM), 'GEOMETRIA', 2180, [s, w, n, e]), { count: 50000 });
-  await sleep(1000); // реестр обрывает частые запросы
-  const prices = houseSales(xml).filter(d => turf.booleanPointInPolygon(d.at, zone)).map(d => d.price).sort((a, b) => a - b);
-  console.log(`Дома, ${city.name}: ${prices.length} сделок`);
-  // По десятку сделок медиана случайна, такие города оставляем без цены
-  return { deals: prices.length, ...(prices.length >= 20 && { median: quantile(prices, 0.5), low: quantile(prices, 0.25), high: quantile(prices, 0.75) }) };
 });
 
 // --- Дорога до большого города ---
@@ -529,7 +484,6 @@ for (const [i, city] of CITIES.entries()) {
   greens.push(green);
   yellows.push(wide);
 
-  const sales = await houses(city, green).catch(skip(`ЦЕН ДОМОВ, ${city.name},`));
   const local = points?.filter(p => turf.booleanPointInPolygon(p.at, shape));
   const count = Object.fromEntries(Object.entries(poi).map(([key, test]) => [key, local ? local.filter(p => test(p.tags)).length : null]));
   const chains = {}; // сеть → [в городе, в зелёной зоне за городом]
@@ -558,7 +512,6 @@ for (const [i, city] of CITIES.entries()) {
     groceries: shops && Object.fromEntries(CHAINS.map(c => c[0]).filter(n => others[n]).map(n => [n, others[n]])),
     airport: nearest([lon, lat], AIRPORTS),
     bigCity: roads?.[i] ?? null,
-    houses: sales,
     flood: floods?.[i] ?? null,
     bounds: turf.bbox(wide).map(n => Math.round(n * 1e4) / 1e4),
   });
@@ -579,7 +532,7 @@ zones.push(turf.feature(allGreen.geometry, { id: 'all', zone: 'green' }));
 zones.push(turf.feature(turf.difference(fc([union(yellows), allGreen])).geometry, { id: 'all', zone: 'yellow' }));
 
 assert.equal(cities.length, 46);
-writeFileSync(new URL('data/cities.json', root), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), airPeriod: AIR, housesFrom: HOUSES_FROM, cities }, null, 1));
+writeFileSync(new URL('data/cities.json', root), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), airPeriod: AIR, cities }, null, 1));
 writeFileSync(new URL('data/zones.geojson', root), JSON.stringify(turf.truncate(fc(zones), { precision: 4 })));
-console.table(cities.map(({ name, area, hospitals, schools, universities, malls, station, airport, population, trend, unemployment, wage, price, shops }) =>
-  ({ name, area, hospitals, schools, universities, malls, station, airport: `${airport.name} ${airport.km}`, pop: population?.at(-1)?.join(':'), trend: trend?.pct, unemp: unemployment?.join(':'), wage: wage?.join(':'), price: price?.join(':'), shops: shops && `${shops.index}: ${shops.city}+${shops.suburb}` })));
+console.table(cities.map(({ name, area, hospitals, schools, universities, malls, station, airport, population, trend, unemployment, wage, shops }) =>
+  ({ name, area, hospitals, schools, universities, malls, station, airport: `${airport.name} ${airport.km}`, pop: population?.at(-1)?.join(':'), trend: trend?.pct, unemp: unemployment?.join(':'), wage: wage?.join(':'), shops: shops && `${shops.index}: ${shops.city}+${shops.suburb}` })));

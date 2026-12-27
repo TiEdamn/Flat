@@ -11,9 +11,9 @@ const load = async url => {
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 };
-let updated, airPeriod, housesFrom, cities, zones, shops, documents;
+let updated, airPeriod, cities, zones, shops, documents;
 try {
-  [{ updated, airPeriod, housesFrom, cities }, zones, shops, documents] = await Promise.all(['cities.json', 'zones.geojson', 'shops.geojson', 'documents.json'].map(f => load(`data/${f}`)));
+  [{ updated, airPeriod, cities }, zones, shops, documents] = await Promise.all(['cities.json', 'zones.geojson', 'shops.geojson', 'documents.json'].map(f => load(`data/${f}`)));
 } catch (e) {
   $('card').hidden = false;
   $('card').textContent = 'Не удалось загрузить данные карты. Обновите страницу.';
@@ -27,8 +27,6 @@ const toBig = key => c => (c.tier === 'big' ? 0 : key(c.bigCity)); // больш
 const METRICS = [
   { id: 'people', name: 'Жителей', value: c => c.population?.at(-1)[1], high: true, min: [50000, 100000, 200000] },
   { id: 'trend', name: 'Население с 2020, %', value: c => c.trend?.pct, high: true, min: [-5, -3, 0] },
-  { id: 'house', name: 'Дом, zł', value: c => c.houses?.median, max: [500000, 600000, 700000, 800000, 1000000], show: v => thousands(v) },
-  { id: 'price', name: 'Квартира, zł за м²', value: c => c.price?.[1], max: [6000, 7000, 8000, 10000] },
   { id: 'wage', name: 'Зарплата, zł', value: c => c.wage && Math.round(c.wage[1]), high: true, min: [7000, 8000, 9000] },
   { id: 'unemployment', name: 'Безработица, %', value: c => c.unemployment?.[1], max: [3, 5, 8] },
   { id: 'car', name: 'На машине до большого города', value: toBig(b => b?.car), max: [30, 60, 90, 120], show: duration },
@@ -39,7 +37,6 @@ const METRICS = [
   { id: 'nursery', name: 'Мест в яслях на 1000', value: c => c.nursery?.[1], high: true, min: [300, 400, 500] },
   { id: 'doctors', name: 'Врачей на 10 тыс.', value: c => c.doctors?.[1], high: true, min: [20, 40, 60] },
 ];
-const thousands = v => num.format(Math.round(v / 1000) * 1000);
 const show = (m, v) => (m.show ?? num.format)(v);
 let limits = []; // включённые пункты фильтра: [показатель, порог]
 let tiers = null; // отмеченные типы городов, null = все
@@ -321,7 +318,7 @@ function showCard() {
   const stat = (v, unit) => (v ? [`${num.format(v[1])} ${unit}`, `${v[0]} год`] : [none]);
   const [cls, word] = c.trend ? TREND[c.trend.status] : [];
   const area = c.includes || !people ? '' : `${num.format(Math.round(people[1] / c.area))} чел./км²`;
-  const district = c.includes ? `Экономика и цены: ${c.statUnit}.` : 'Экономика и цены: по повяту города.';
+  const district = c.includes ? `Экономика: ${c.statUnit}.` : 'Экономика: по повяту города.';
 
   $('card').innerHTML = `
     <header><div><h2 tabindex="-1">${c.name}</h2><p class="kind">${KIND[c.tier]}</p></div>
@@ -334,13 +331,10 @@ function showCard() {
       ${row('Жителей', ...(people ? [num.format(people[1]), `${people[0]} год`] : [none]))}
       ${row(c.landArea ? 'Площадь суши' : 'Площадь', `${num.format(c.area)} км²`, area)}
     </dl>
-    <h3>Экономика и жильё</h3>
+    <h3>Экономика</h3>
     <dl class="facts">
       ${row('Безработица', ...stat(c.unemployment, '%'))}
       ${row('Средняя зарплата, брутто', ...stat(c.wage && [c.wage[0], Math.round(c.wage[1])], 'zł'))}
-      ${row('Квартиры, цена за м²', ...stat(c.price, 'zł'))}
-      ${row('Дом с участком, целиком', ...(c.houses?.median ? [`${thousands(c.houses.median)} zł`, `половина сделок от ${thousands(c.houses.low)} до ${thousands(c.houses.high)}; ${c.houses.deals} сделок в городе и зелёной зоне с ${ruDate(housesFrom)}`]
-    : [none, c.houses ? `в реестре мало сделок: ${c.houses.deals}` : '']))}
     </dl>
     ${documentRows(c)}
     ${roadRows(c)}
@@ -359,7 +353,7 @@ function showCard() {
     <h3>Природа</h3><p>${c.nature}</p>
     ${c.includes ? `<h3>Состав</h3><p>${c.includes.join(', ')}</p>` : ''}
     ${c.nearby ? `<h3>Соседи по агломерации</h3><p>${c.nearby.join(', ')}</p>` : ''}
-    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), сроки ДП и гражданства по отзывам в Telegram и Threads, проверено ${ruDate(documents.updated)}. Воздух: станции GIOŚ, с ${ruDate(airPeriod.from)} по ${ruDate(airPeriod.to)}, свежие замеры ещё могут уточнить. Цены домов: реестр сделок RCN, дома и близняки вместе. Паводок: карты Wody Polskie. Дорога: OSRM и расписание Transitous. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${ruDate(updated)}.</footer>`;
+    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), сроки ДП и гражданства по отзывам в Telegram и Threads, проверено ${ruDate(documents.updated)}. Воздух: станции GIOŚ, с ${ruDate(airPeriod.from)} по ${ruDate(airPeriod.to)}, свежие замеры ещё могут уточнить. Паводок: карты Wody Polskie. Дорога: OSRM и расписание Transitous. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${ruDate(updated)}.</footer>`;
   $('card').scrollTop = 0;
   showGroceryRows();
   if ($('shops')) $('shops').onclick = e => {
@@ -477,7 +471,7 @@ function applyFilter() {
   const data = new FormData(filters);
   tiers = data.getAll('tier');
   if (tiers.length === Object.keys(GROUPS).length) tiers = null;
-  // Фильтр живёт в адресе, чтобы ссылкой можно было поделиться: ?tier=mid-scenic&house=700000
+  // Фильтр живёт в адресе, чтобы ссылкой можно было поделиться: ?tier=mid-scenic&car=90
   const query = new URLSearchParams([...(tiers ? [['tier', tiers.join('-')]] : []), ...METRICS.map(m => [m.id, data.get(m.id)]).filter(p => p[1])]);
   history.replaceState(null, '', location.pathname + (query.size ? `?${query}` : '') + location.hash);
   limits = METRICS.filter(m => data.get(m.id)).map(m => [m, Number(data.get(m.id))]);
