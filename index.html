@@ -27,6 +27,11 @@
       <div id="cities" role="listbox" aria-label="Города" hidden></div>
     </form>
     <button id="all" type="button" aria-pressed="false">Показать все зоны</button>
+    <button id="compare" type="button">Сравнить в таблице</button>
+    <details id="filter">
+      <summary>Фильтр городов</summary>
+      <form id="filters"></form>
+    </details>
     <dl class="legend">
       <div><dt class="green">Зелёная зона: супер</dt><dd>Город и <span data-km="near">15 км вокруг большого, 5 км вокруг среднего</span></dd></div>
       <div><dt class="yellow">Жёлтая зона: приемлемо</dt><dd><span data-km="far">До 20 км от большого, до 10 км от среднего</span></dd></div>
@@ -34,6 +39,15 @@
     </dl>
     <p class="note">Расстояние считаем от границы города. Внутри города тоже подходит, но обычно дороже.</p>
   </section>
+
+  <dialog id="table" aria-labelledby="table-title">
+    <header>
+      <div><h2 id="table-title">Сравнение городов</h2><p class="kind" id="table-count"></p></div>
+      <button type="button" id="table-close" aria-label="Закрыть таблицу">✕</button>
+    </header>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="table-title"><table></table></div>
+    <p class="note docs">Нажмите на заголовок столбца, чтобы отсортировать. Пояснения к цифрам есть в карточке города.</p>
+  </dialog>
 
   <aside id="card" class="box card" aria-live="polite" hidden></aside>
 

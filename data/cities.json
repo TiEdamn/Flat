@@ -1,5 +1,10 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-27",
+ "airPeriod": {
+  "from": "2025-12-01",
+  "to": "2026-11-30"
+ },
+ "housesFrom": "2024-12-01",
  "cities": [
   {
    "id": "wroclaw",
@@ -110,10 +115,52 @@
     2025,
     12379
    ],
+   "forest": [
+    2025,
+    7.9
+   ],
+   "parks": [
+    2023,
+    6.4
+   ],
+   "nursery": [
+    2025,
+    515
+   ],
+   "preschool": [
+    2025,
+    974
+   ],
+   "clinics": [
+    2025,
+    11
+   ],
+   "doctors": [
+    2025,
+    101.6
+   ],
+   "crime": [
+    2024,
+    28.79
+   ],
+   "theft": [
+    2024,
+    18.94
+   ],
    "trend": {
     "from": 2020,
     "pct": -0.1,
     "status": "flat"
+   },
+   "air": {
+    "stations": 2,
+    "year": 24,
+    "over": 22,
+    "winter": 33.3,
+    "spring": 25.2,
+    "summer": 17,
+    "autumn": 20.6,
+    "pm25": 17.4
    },
    "hospitals": 16,
    "schools": 377,
@@ -180,6 +227,16 @@
     "km": 8
    },
    "bigCity": null,
+   "houses": {
+    "deals": 2487,
+    "median": 951000,
+    "low": 740000,
+    "high": 1305001.08
+   },
+   "flood": {
+    "year100": 11.5,
+    "levee": 23
+   },
    "bounds": [
     16.5208,
     50.8628,
@@ -296,10 +353,52 @@
     2025,
     11236
    ],
+   "forest": [
+    2025,
+    15.2
+   ],
+   "parks": [
+    2023,
+    3.6
+   ],
+   "nursery": [
+    2025,
+    402
+   ],
+   "preschool": [
+    2025,
+    955
+   ],
+   "clinics": [
+    2025,
+    12
+   ],
+   "doctors": [
+    2025,
+    102.4
+   ],
+   "crime": [
+    2024,
+    25.39
+   ],
+   "theft": [
+    2024,
+    15.49
+   ],
    "trend": {
     "from": 2020,
     "pct": -2.5,
     "status": "down"
+   },
+   "air": {
+    "stations": 3,
+    "year": 24.7,
+    "over": 28,
+    "winter": 35.8,
+    "spring": 27.1,
+    "summer": 16.7,
+    "autumn": 19.4,
+    "pm25": 17
    },
    "hospitals": 26,
    "schools": 252,
@@ -366,6 +465,16 @@
     "km": 6
    },
    "bigCity": null,
+   "houses": {
+    "deals": 2113,
+    "median": 840000,
+    "low": 650000,
+    "high": 1120000
+   },
+   "flood": {
+    "year100": 4,
+    "levee": 0.6
+   },
    "bounds": [
     16.4364,
     52.1121,
@@ -498,10 +607,52 @@
     2025,
     13471
    ],
+   "forest": [
+    2025,
+    10.7
+   ],
+   "parks": [
+    2023,
+    1.3
+   ],
+   "nursery": [
+    2025,
+    343
+   ],
+   "preschool": [
+    2025,
+    918
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    90.1
+   ],
+   "crime": [
+    2024,
+    31.65
+   ],
+   "theft": [
+    2024,
+    22.45
+   ],
    "trend": {
     "from": 2020,
     "pct": -0.8,
     "status": "flat"
+   },
+   "air": {
+    "stations": 7,
+    "year": 19.9,
+    "over": 16,
+    "winter": 26.8,
+    "spring": 23.7,
+    "summer": 14.2,
+    "autumn": 14.7,
+    "pm25": 15.2
    },
    "hospitals": 17,
    "schools": 264,
@@ -568,6 +719,16 @@
     "km": 11
    },
    "bigCity": null,
+   "houses": {
+    "deals": 1580,
+    "median": 1060000,
+    "low": 795000,
+    "high": 1460000
+   },
+   "flood": {
+    "year100": 6.3,
+    "levee": 9.7
+   },
    "bounds": [
     18.0483,
     54.0951,
@@ -700,10 +861,52 @@
     2025,
     9350
    ],
+   "forest": [
+    2025,
+    40
+   ],
+   "parks": [
+    2023,
+    3.8
+   ],
+   "nursery": [
+    2025,
+    521
+   ],
+   "preschool": [
+    2025,
+    999
+   ],
+   "clinics": [
+    2025,
+    14
+   ],
+   "doctors": [
+    2025,
+    142.3
+   ],
+   "crime": [
+    2024,
+    41.41
+   ],
+   "theft": [
+    2024,
+    22.62
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.1,
     "status": "down"
+   },
+   "air": {
+    "stations": 2,
+    "year": 31.2,
+    "over": 50,
+    "winter": 46,
+    "spring": 33.5,
+    "summer": 19.3,
+    "autumn": 25.9,
+    "pm25": 20.7
    },
    "hospitals": 24,
    "schools": 145,
@@ -770,6 +973,16 @@
     "km": 29
    },
    "bigCity": null,
+   "houses": {
+    "deals": 3468,
+    "median": 700000,
+    "low": 477000,
+    "high": 950000
+   },
+   "flood": {
+    "year100": 0.3,
+    "levee": 0.3
+   },
    "bounds": [
     18.6104,
     49.9502,
@@ -886,10 +1099,52 @@
     2025,
     14551
    ],
+   "forest": [
+    2025,
+    5
+   ],
+   "parks": [
+    2023,
+    6.4
+   ],
+   "nursery": [
+    2025,
+    553
+   ],
+   "preschool": [
+    2025,
+    989
+   ],
+   "clinics": [
+    2025,
+    11
+   ],
+   "doctors": [
+    2025,
+    92.7
+   ],
+   "crime": [
+    2024,
+    25.46
+   ],
+   "theft": [
+    2024,
+    14.84
+   ],
    "trend": {
     "from": 2020,
     "pct": 2,
     "status": "up"
+   },
+   "air": {
+    "stations": 8,
+    "year": 26.5,
+    "over": 33,
+    "winter": 40.9,
+    "spring": 26.9,
+    "summer": 16.3,
+    "autumn": 21.7,
+    "pm25": 18.1
    },
    "hospitals": 28,
    "schools": 330,
@@ -952,6 +1207,16 @@
     "km": 15
    },
    "bigCity": null,
+   "houses": {
+    "deals": 3694,
+    "median": 990000,
+    "low": 724000,
+    "high": 1370000
+   },
+   "flood": {
+    "year100": 4.8,
+    "levee": 19.8
+   },
    "bounds": [
     19.5124,
     49.7878,
@@ -1070,10 +1335,52 @@
     2025,
     9885
    ],
+   "forest": [
+    2025,
+    16.8
+   ],
+   "parks": [
+    2023,
+    1.9
+   ],
+   "nursery": [
+    2025,
+    426
+   ],
+   "preschool": [
+    2025,
+    973
+   ],
+   "clinics": [
+    2025,
+    10
+   ],
+   "doctors": [
+    2025,
+    85.5
+   ],
+   "crime": [
+    2024,
+    25.19
+   ],
+   "theft": [
+    2024,
+    14.13
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.4,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 22,
+    "over": 16,
+    "winter": 27.9,
+    "spring": 25.1,
+    "summer": 16.2,
+    "autumn": 19,
+    "pm25": 13.2
    },
    "hospitals": 9,
    "schools": 169,
@@ -1141,7 +1448,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 191
+    "km": 267,
+    "car": 181,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 28,
+     "direct": 23,
+     "min": 105
+    }
+   },
+   "houses": {
+    "deals": 1025,
+    "median": 990000,
+    "low": 821000,
+    "high": 1300000
+   },
+   "flood": {
+    "year100": 31.1,
+    "levee": 5.6
    },
    "bounds": [
     14.3121,
@@ -1262,10 +1586,52 @@
     2025,
     8302
    ],
+   "forest": [
+    2025,
+    27.4
+   ],
+   "parks": [
+    2023,
+    4.9
+   ],
+   "nursery": [
+    2025,
+    498
+   ],
+   "preschool": [
+    2025,
+    1021
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    86.1
+   ],
+   "crime": [
+    2024,
+    24.23
+   ],
+   "theft": [
+    2024,
+    11.41
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.3,
     "status": "fast"
+   },
+   "air": {
+    "stations": 2,
+    "year": 25.3,
+    "over": 32,
+    "winter": 35.3,
+    "spring": 27.8,
+    "summer": 15.2,
+    "autumn": 22.8,
+    "pm25": 16.6
    },
    "hospitals": 16,
    "schools": 136,
@@ -1333,7 +1699,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 111
+    "km": 138,
+    "car": 101,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 29,
+     "direct": 14,
+     "min": 80
+    }
+   },
+   "houses": {
+    "deals": 715,
+    "median": 815000,
+    "low": 635000,
+    "high": 1035000
+   },
+   "flood": {
+    "year100": 6.1,
+    "levee": 4.5
    },
    "bounds": [
     17.7242,
@@ -1451,10 +1834,52 @@
     2025,
     9159
    ],
+   "forest": [
+    2025,
+    24.9
+   ],
+   "parks": [
+    2023,
+    3.7
+   ],
+   "nursery": [
+    2025,
+    533
+   ],
+   "preschool": [
+    2025,
+    1036
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    55.7
+   ],
+   "crime": [
+    2024,
+    24.05
+   ],
+   "theft": [
+    2024,
+    14.36
+   ],
    "trend": {
     "from": 2020,
     "pct": -3,
     "status": "down"
+   },
+   "air": {
+    "stations": 2,
+    "year": 21.5,
+    "over": 16,
+    "winter": 30.5,
+    "spring": 23.7,
+    "summer": 12.8,
+    "autumn": 19,
+    "pm25": 15.1
    },
    "hospitals": 12,
    "schools": 98,
@@ -1517,8 +1942,25 @@
     "km": 43
    },
    "bigCity": {
-    "name": "Poznań",
-    "km": 133
+    "name": "Trójmiasto",
+    "km": 169,
+    "car": 112,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 40,
+     "direct": 7,
+     "min": 129
+    }
+   },
+   "houses": {
+    "deals": 397,
+    "median": 822000,
+    "low": 625000,
+    "high": 1080000
+   },
+   "flood": {
+    "year100": 16.2,
+    "levee": 2.6
    },
    "bounds": [
     18.3112,
@@ -1638,10 +2080,52 @@
     2025,
     8392
    ],
+   "forest": [
+    2025,
+    25.1
+   ],
+   "parks": [
+    2023,
+    2
+   ],
+   "nursery": [
+    2025,
+    337
+   ],
+   "preschool": [
+    2025,
+    1094
+   ],
+   "clinics": [
+    2025,
+    11
+   ],
+   "doctors": [
+    2025,
+    59.7
+   ],
+   "crime": [
+    2024,
+    24.31
+   ],
+   "theft": [
+    2024,
+    13.78
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.8,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 23.3,
+    "over": 23,
+    "winter": 37,
+    "spring": 24,
+    "summer": 14.8,
+    "autumn": 17.5,
+    "pm25": 22.2
    },
    "hospitals": 13,
    "schools": 67,
@@ -1709,7 +2193,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 45
+    "km": 59,
+    "car": 58,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 28,
+     "direct": 25,
+     "min": 54
+    }
+   },
+   "houses": {
+    "deals": 924,
+    "median": 730000,
+    "low": 490000,
+    "high": 990000
+   },
+   "flood": {
+    "year100": 0.7,
+    "levee": 0.7
    },
    "bounds": [
     18.8062,
@@ -1828,10 +2329,52 @@
     2025,
     8172
    ],
+   "forest": [
+    2025,
+    53.1
+   ],
+   "parks": [
+    2023,
+    0.7
+   ],
+   "nursery": [
+    2025,
+    538
+   ],
+   "preschool": [
+    2025,
+    1043
+   ],
+   "clinics": [
+    2025,
+    10
+   ],
+   "doctors": [
+    2025,
+    64.3
+   ],
+   "crime": [
+    2024,
+    27.35
+   ],
+   "theft": [
+    2024,
+    15.2
+   ],
    "trend": {
     "from": 2020,
     "pct": -1.2,
     "status": "flat"
+   },
+   "air": {
+    "stations": 2,
+    "year": 18.2,
+    "over": 9,
+    "winter": 27.8,
+    "spring": 17.3,
+    "summer": 12.8,
+    "autumn": 14.8,
+    "pm25": 13.3
    },
    "hospitals": 2,
    "schools": 42,
@@ -1891,7 +2434,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 109
+    "km": 155,
+    "car": 106,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 27,
+     "direct": 12,
+     "min": 82
+    }
+   },
+   "houses": {
+    "deals": 351,
+    "median": 800000,
+    "low": 609000,
+    "high": 1090000
+   },
+   "flood": {
+    "year100": 0.3,
+    "levee": 10.3
    },
    "bounds": [
     15.2602,
@@ -2009,10 +2569,52 @@
     2025,
     6975
    ],
+   "forest": [
+    2025,
+    4.4
+   ],
+   "parks": [
+    2023,
+    4.6
+   ],
+   "nursery": [
+    2025,
+    486
+   ],
+   "preschool": [
+    2025,
+    1145
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    44.4
+   ],
+   "crime": [
+    2024,
+    35.47
+   ],
+   "theft": [
+    2024,
+    19.89
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.8,
     "status": "fast"
+   },
+   "air": {
+    "stations": 2,
+    "year": 22.1,
+    "over": 25,
+    "winter": 33.7,
+    "spring": 23,
+    "summer": 15.2,
+    "autumn": 16.7,
+    "pm25": 15.9
    },
    "hospitals": 5,
    "schools": 97,
@@ -2072,7 +2674,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 120
+    "km": 164,
+    "car": 113,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 31,
+     "direct": 8,
+     "min": 87
+    }
+   },
+   "houses": {
+    "deals": 393,
+    "median": 665000,
+    "low": 491500,
+    "high": 885100
+   },
+   "flood": {
+    "year100": 10,
+    "levee": 16.9
    },
    "bounds": [
     14.975,
@@ -2190,10 +2809,52 @@
     2025,
     6046
    ],
+   "forest": [
+    2025,
+    30.2
+   ],
+   "parks": [
+    2023,
+    1.1
+   ],
+   "nursery": [
+    2025,
+    225
+   ],
+   "preschool": [
+    2025,
+    984
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    36
+   ],
+   "crime": [
+    2024,
+    20.76
+   ],
+   "theft": [
+    2024,
+    10.1
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.9,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 24.7,
+    "over": 35,
+    "winter": 33.8,
+    "spring": 27.8,
+    "summer": 13.5,
+    "autumn": 23.6,
+    "pm25": null
    },
    "hospitals": 2,
    "schools": 70,
@@ -2257,7 +2918,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 36
+    "km": 59,
+    "car": 47,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 32,
+     "direct": 24,
+     "min": 52
+    }
+   },
+   "houses": {
+    "deals": 994,
+    "median": 527500,
+    "low": 365000,
+    "high": 730065
+   },
+   "flood": {
+    "year100": 0.7,
+    "levee": 0.3
    },
    "bounds": [
     18.3016,
@@ -2376,10 +3054,52 @@
     2025,
     9183
    ],
+   "forest": [
+    2025,
+    10.3
+   ],
+   "parks": [
+    2023,
+    2.4
+   ],
+   "nursery": [
+    2025,
+    698
+   ],
+   "preschool": [
+    2025,
+    1030
+   ],
+   "clinics": [
+    2025,
+    12
+   ],
+   "doctors": [
+    2025,
+    92.6
+   ],
+   "crime": [
+    2024,
+    24.52
+   ],
+   "theft": [
+    2024,
+    13.98
+   ],
    "trend": {
     "from": 2020,
     "pct": -2.3,
     "status": "down"
+   },
+   "air": {
+    "stations": 2,
+    "year": 23.8,
+    "over": 31,
+    "winter": 36.4,
+    "spring": 24.3,
+    "summer": 13.6,
+    "autumn": 21.1,
+    "pm25": 16.4
    },
    "hospitals": 8,
    "schools": 45,
@@ -2447,7 +3167,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 81
+    "km": 99,
+    "car": 77,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 41,
+     "direct": 41,
+     "min": 38
+    }
+   },
+   "houses": {
+    "deals": 625,
+    "median": 680000,
+    "low": 398000,
+    "high": 890000
+   },
+   "flood": {
+    "year100": 10.2,
+    "levee": 7.3
    },
    "bounds": [
     17.6382,
@@ -2565,10 +3302,52 @@
     2025,
     7375
    ],
+   "forest": [
+    2025,
+    34.3
+   ],
+   "parks": [
+    2023,
+    1.7
+   ],
+   "nursery": [
+    2025,
+    678
+   ],
+   "preschool": [
+    2025,
+    1087
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    42.2
+   ],
+   "crime": [
+    2024,
+    28.02
+   ],
+   "theft": [
+    2024,
+    20.05
+   ],
    "trend": {
     "from": 2020,
     "pct": -1.5,
     "status": "flat"
+   },
+   "air": {
+    "stations": 2,
+    "year": 16.5,
+    "over": 6,
+    "winter": 22.5,
+    "spring": 20.2,
+    "summer": 12,
+    "autumn": 11.3,
+    "pm25": null
    },
    "hospitals": 4,
    "schools": 40,
@@ -2628,7 +3407,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 159
+    "km": 203,
+    "car": 141,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 14,
+     "direct": 10,
+     "min": 146
+    }
+   },
+   "houses": {
+    "deals": 517,
+    "median": 750000,
+    "low": 589900,
+    "high": 920000
+   },
+   "flood": {
+    "year100": 2.9,
+    "levee": 1.7
    },
    "bounds": [
     15.9268,
@@ -2716,10 +3512,52 @@
     2025,
     4734
    ],
+   "forest": [
+    2025,
+    31
+   ],
+   "parks": [
+    2023,
+    2.7
+   ],
+   "nursery": [
+    2025,
+    428
+   ],
+   "preschool": [
+    2025,
+    882
+   ],
+   "clinics": [
+    2025,
+    6
+   ],
+   "doctors": [
+    2025,
+    33.8
+   ],
+   "crime": [
+    2024,
+    41.5
+   ],
+   "theft": [
+    2024,
+    16.08
+   ],
    "trend": {
     "from": 2020,
     "pct": -7.1,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 21.8,
+    "over": 30,
+    "winter": 29.9,
+    "spring": 26.1,
+    "summer": 13.4,
+    "autumn": 17.8,
+    "pm25": 15.1
    },
    "hospitals": 3,
    "schools": 31,
@@ -2779,7 +3617,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 63
+    "km": 75,
+    "car": 87,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 27,
+     "direct": 26,
+     "min": 50
+    }
+   },
+   "houses": {
+    "deals": 254,
+    "median": 600000,
+    "low": 470000,
+    "high": 820000
+   },
+   "flood": {
+    "year100": 0.3,
+    "levee": 0
    },
    "bounds": [
     16.085,
@@ -2897,10 +3752,52 @@
     2025,
     7024
    ],
+   "forest": [
+    2025,
+    5.8
+   ],
+   "parks": [
+    2023,
+    2.4
+   ],
+   "nursery": [
+    2025,
+    428
+   ],
+   "preschool": [
+    2025,
+    1134
+   ],
+   "clinics": [
+    2025,
+    10
+   ],
+   "doctors": [
+    2025,
+    50.4
+   ],
+   "crime": [
+    2024,
+    28.13
+   ],
+   "theft": [
+    2024,
+    17.91
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.4,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 26.4,
+    "over": 31,
+    "winter": 35.9,
+    "spring": 28.5,
+    "summer": 18.3,
+    "autumn": 23,
+    "pm25": 19
    },
    "hospitals": 2,
    "schools": 42,
@@ -2963,8 +3860,25 @@
     "km": 109
    },
    "bigCity": {
-    "name": "Wrocław",
-    "km": 101
+    "name": "Poznań",
+    "km": 144,
+    "car": 112,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 24,
+     "direct": 9,
+     "min": 85
+    }
+   },
+   "houses": {
+    "deals": 399,
+    "median": 650000,
+    "low": 515000,
+    "high": 800000
+   },
+   "flood": {
+    "year100": 9.2,
+    "levee": 5.9
    },
    "bounds": [
     17.8498,
@@ -3082,10 +3996,52 @@
     2025,
     6121
    ],
+   "forest": [
+    2025,
+    5.8
+   ],
+   "parks": [
+    2023,
+    5
+   ],
+   "nursery": [
+    2025,
+    513
+   ],
+   "preschool": [
+    2025,
+    1043
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    37.9
+   ],
+   "crime": [
+    2024,
+    48.59
+   ],
+   "theft": [
+    2024,
+    31.03
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.5,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 26.1,
+    "over": 39,
+    "winter": 41.6,
+    "spring": 26.8,
+    "summer": 15.3,
+    "autumn": 20.5,
+    "pm25": 17.8
    },
    "hospitals": 1,
    "schools": 37,
@@ -3149,7 +4105,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 59
+    "km": 80,
+    "car": 71,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 45,
+     "direct": 44,
+     "min": 32
+    }
+   },
+   "houses": {
+    "deals": 188,
+    "median": 710000,
+    "low": 515000,
+    "high": 950000
+   },
+   "flood": {
+    "year100": 14.4,
+    "levee": 16.7
    },
    "bounds": [
     15.94,
@@ -3269,10 +4242,52 @@
     2025,
     5334
    ],
+   "forest": [
+    2025,
+    19.2
+   ],
+   "parks": [
+    2023,
+    5.2
+   ],
+   "nursery": [
+    2025,
+    452
+   ],
+   "preschool": [
+    2025,
+    995
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    41
+   ],
+   "crime": [
+    2024,
+    21.87
+   ],
+   "theft": [
+    2024,
+    13.99
+   ],
    "trend": {
     "from": 2020,
     "pct": -4.9,
     "status": "down"
+   },
+   "air": {
+    "stations": 2,
+    "year": 28.4,
+    "over": 41,
+    "winter": 41.2,
+    "spring": 31.8,
+    "summer": 15.6,
+    "autumn": 25,
+    "pm25": 17.1
    },
    "hospitals": 1,
    "schools": 35,
@@ -3328,7 +4343,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 99
+    "km": 122,
+    "car": 83,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 17,
+     "direct": 1,
+     "min": 84
+    }
+   },
+   "houses": {
+    "deals": 136,
+    "median": 530000,
+    "low": 420000,
+    "high": 750000
+   },
+   "flood": {
+    "year100": 6.4,
+    "levee": 2.8
    },
    "bounds": [
     18.5353,
@@ -3447,10 +4479,52 @@
     2025,
     7061
    ],
+   "forest": [
+    2025,
+    12.4
+   ],
+   "parks": [
+    2023,
+    2.2
+   ],
+   "nursery": [
+    2025,
+    490
+   ],
+   "preschool": [
+    2025,
+    1127
+   ],
+   "clinics": [
+    2025,
+    6
+   ],
+   "doctors": [
+    2025,
+    43.6
+   ],
+   "crime": [
+    2024,
+    28.46
+   ],
+   "theft": [
+    2024,
+    15.97
+   ],
    "trend": {
     "from": 2020,
     "pct": -4.4,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 15.6,
+    "over": 2,
+    "winter": 19.5,
+    "spring": 17.4,
+    "summer": 12.3,
+    "autumn": 13.1,
+    "pm25": null
    },
    "hospitals": 3,
    "schools": 38,
@@ -3510,7 +4584,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 106
+    "km": 134,
+    "car": 97,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 22,
+     "direct": 16,
+     "min": 102
+    }
+   },
+   "houses": {
+    "deals": 386,
+    "median": 660000,
+    "low": 564123,
+    "high": 845000
+   },
+   "flood": {
+    "year100": 3.2,
+    "levee": 0
    },
    "bounds": [
     16.763,
@@ -3628,10 +4719,52 @@
     2025,
     4592
    ],
+   "forest": [
+    2025,
+    6.9
+   ],
+   "parks": [
+    2023,
+    1.8
+   ],
+   "nursery": [
+    2025,
+    254
+   ],
+   "preschool": [
+    2025,
+    998
+   ],
+   "clinics": [
+    2025,
+    6
+   ],
+   "doctors": [
+    2025,
+    29.6
+   ],
+   "crime": [
+    2024,
+    20.63
+   ],
+   "theft": [
+    2024,
+    10.21
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.7,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 30.8,
+    "over": 56,
+    "winter": 46.3,
+    "spring": 35.1,
+    "summer": 18.5,
+    "autumn": 23.3,
+    "pm25": 20.6
    },
    "hospitals": 3,
    "schools": 40,
@@ -3699,7 +4832,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 41
+    "km": 68,
+    "car": 49,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 0,
+     "direct": 0,
+     "min": null
+    }
+   },
+   "houses": {
+    "deals": 571,
+    "median": 588803.77,
+    "low": 400000,
+    "high": 780000
+   },
+   "flood": {
+    "year100": 1,
+    "levee": 0
    },
    "bounds": [
     18.3748,
@@ -3817,10 +4967,52 @@
     2025,
     6630
    ],
+   "forest": [
+    2025,
+    33.2
+   ],
+   "parks": [
+    2023,
+    1.9
+   ],
+   "nursery": [
+    2025,
+    480
+   ],
+   "preschool": [
+    2025,
+    1037
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    47.5
+   ],
+   "crime": [
+    2024,
+    45.98
+   ],
+   "theft": [
+    2024,
+    20.61
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.2,
     "status": "fast"
+   },
+   "air": {
+    "stations": 2,
+    "year": 18.7,
+    "over": 18,
+    "winter": 32.2,
+    "spring": 17.6,
+    "summer": 10.9,
+    "autumn": 14.3,
+    "pm25": 15.6
    },
    "hospitals": 4,
    "schools": 26,
@@ -3888,7 +5080,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 95
+    "km": 113,
+    "car": 117,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 21,
+     "direct": 20,
+     "min": 97
+    }
+   },
+   "houses": {
+    "deals": 208,
+    "median": 730000,
+    "low": 526000,
+    "high": 970000
+   },
+   "flood": {
+    "year100": 6.1,
+    "levee": 0.5
    },
    "bounds": [
     15.4412,
@@ -4006,10 +5215,52 @@
     2025,
     6505
    ],
+   "forest": [
+    2025,
+    50.3
+   ],
+   "parks": [
+    2023,
+    1.1
+   ],
+   "nursery": [
+    2025,
+    415
+   ],
+   "preschool": [
+    2025,
+    1082
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    25.7
+   ],
+   "crime": [
+    2024,
+    19.83
+   ],
+   "theft": [
+    2024,
+    8.47
+   ],
    "trend": {
     "from": 2020,
     "pct": -4.4,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 22.1,
+    "over": 18,
+    "winter": 32.2,
+    "spring": 22.8,
+    "summer": 14.2,
+    "autumn": 19.1,
+    "pm25": null
    },
    "hospitals": 2,
    "schools": 29,
@@ -4069,7 +5320,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 82
+    "km": 102,
+    "car": 113,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 27,
+     "direct": 22,
+     "min": 61
+    }
+   },
+   "houses": {
+    "deals": 180,
+    "median": 669000,
+    "low": 485000,
+    "high": 860000
+   },
+   "flood": {
+    "year100": 3.2,
+    "levee": 0.4
    },
    "bounds": [
     16.5134,
@@ -4187,11 +5455,44 @@
     2025,
     5773
    ],
+   "forest": [
+    2025,
+    8.5
+   ],
+   "parks": [
+    2023,
+    2.6
+   ],
+   "nursery": [
+    2025,
+    412
+   ],
+   "preschool": [
+    2025,
+    1145
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    21.1
+   ],
+   "crime": [
+    2024,
+    15.53
+   ],
+   "theft": [
+    2024,
+    7.39
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.9,
     "status": "down"
    },
+   "air": null,
    "hospitals": 7,
    "schools": 19,
    "universities": 3,
@@ -4242,7 +5543,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 80
+    "km": 105,
+    "car": 101,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 17,
+     "direct": 14,
+     "min": 62
+    }
+   },
+   "houses": {
+    "deals": 355,
+    "median": 559000,
+    "low": 410000,
+    "high": 710000
+   },
+   "flood": {
+    "year100": 3.2,
+    "levee": 0
    },
    "bounds": [
     17.5846,
@@ -4362,11 +5680,44 @@
     2025,
     6632
    ],
+   "forest": [
+    2025,
+    10.1
+   ],
+   "parks": [
+    2023,
+    3.8
+   ],
+   "nursery": [
+    2025,
+    418
+   ],
+   "preschool": [
+    2025,
+    1142
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    33.7
+   ],
+   "crime": [
+    2024,
+    28.89
+   ],
+   "theft": [
+    2024,
+    13.71
+   ],
    "trend": {
     "from": 2020,
     "pct": -6,
     "status": "fast"
    },
+   "air": null,
    "hospitals": 3,
    "schools": 23,
    "universities": 0,
@@ -4429,7 +5780,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 64
+    "km": 106,
+    "car": 86,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 24,
+     "direct": 18,
+     "min": 48
+    }
+   },
+   "houses": {
+    "deals": 155,
+    "median": 860000,
+    "low": 635000,
+    "high": 1010000
+   },
+   "flood": {
+    "year100": 0,
+    "levee": 0
    },
    "bounds": [
     15.9856,
@@ -4547,10 +5915,52 @@
     2025,
     6004
    ],
+   "forest": [
+    2025,
+    3.3
+   ],
+   "parks": [
+    2023,
+    3
+   ],
+   "nursery": [
+    2025,
+    429
+   ],
+   "preschool": [
+    2025,
+    1285
+   ],
+   "clinics": [
+    2025,
+    13
+   ],
+   "doctors": [
+    2025,
+    49.1
+   ],
+   "crime": [
+    2024,
+    45.49
+   ],
+   "theft": [
+    2024,
+    18.72
+   ],
    "trend": {
     "from": 2020,
     "pct": -7,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 24.1,
+    "over": 28,
+    "winter": 35.2,
+    "spring": 26.2,
+    "summer": 15.3,
+    "autumn": 19.8,
+    "pm25": null
    },
    "hospitals": 2,
    "schools": 28,
@@ -4610,7 +6020,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 93
+    "km": 105,
+    "car": 74,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 39,
+     "direct": 32,
+     "min": 44
+    }
+   },
+   "houses": {
+    "deals": 481,
+    "median": 490000,
+    "low": 385000,
+    "high": 595000
+   },
+   "flood": {
+    "year100": 7.2,
+    "levee": 6.8
    },
    "bounds": [
     18.0459,
@@ -4728,10 +6155,52 @@
     2025,
     5183
    ],
+   "forest": [
+    2025,
+    0
+   ],
+   "parks": [
+    2023,
+    7
+   ],
+   "nursery": [
+    2025,
+    452
+   ],
+   "preschool": [
+    2025,
+    1073
+   ],
+   "clinics": [
+    2025,
+    5
+   ],
+   "doctors": [
+    2025,
+    19.6
+   ],
+   "crime": [
+    2024,
+    19.83
+   ],
+   "theft": [
+    2024,
+    10.97
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.9,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 14.6,
+    "over": 4,
+    "winter": 21.5,
+    "spring": 12.8,
+    "summer": 9.2,
+    "autumn": 15.2,
+    "pm25": null
    },
    "hospitals": 1,
    "schools": 26,
@@ -4787,7 +6256,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 99
+    "km": 129,
+    "car": 116,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 36,
+     "direct": 26,
+     "min": 54
+    }
+   },
+   "houses": {
+    "deals": 158,
+    "median": 628000,
+    "low": 450000,
+    "high": 800000
+   },
+   "flood": {
+    "year100": 0.7,
+    "levee": 0
    },
    "bounds": [
     18.0587,
@@ -4905,11 +6391,44 @@
     2025,
     6437
    ],
+   "forest": [
+    2025,
+    1.4
+   ],
+   "parks": [
+    2023,
+    2.3
+   ],
+   "nursery": [
+    2025,
+    423
+   ],
+   "preschool": [
+    2025,
+    1081
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    17.3
+   ],
+   "crime": [
+    2024,
+    16.21
+   ],
+   "theft": [
+    2024,
+    7.87
+   ],
    "trend": {
     "from": 2020,
     "pct": -2.6,
     "status": "down"
    },
+   "air": null,
    "hospitals": 1,
    "schools": 26,
    "universities": 0,
@@ -4964,7 +6483,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 163
+    "km": 249,
+    "car": 185,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 32,
+     "direct": 24,
+     "min": 77
+    }
+   },
+   "houses": {
+    "deals": 428,
+    "median": 699000,
+    "low": 611000,
+    "high": 795000
+   },
+   "flood": {
+    "year100": 6.9,
+    "levee": 0.3
    },
    "bounds": [
     14.7882,
@@ -5082,10 +6618,52 @@
     2025,
     5894
    ],
+   "forest": [
+    2025,
+    11.8
+   ],
+   "parks": [
+    2023,
+    3.1
+   ],
+   "nursery": [
+    2025,
+    332
+   ],
+   "preschool": [
+    2025,
+    1095
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    21
+   ],
+   "crime": [
+    2024,
+    14.31
+   ],
+   "theft": [
+    2024,
+    7.28
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.6,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 25.8,
+    "over": 39,
+    "winter": 38.9,
+    "spring": 26.9,
+    "summer": 14.7,
+    "autumn": 22.7,
+    "pm25": null
    },
    "hospitals": 4,
    "schools": 34,
@@ -5137,7 +6715,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 48
+    "km": 62,
+    "car": 51,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 50,
+     "direct": 42,
+     "min": 25
+    }
+   },
+   "houses": {
+    "deals": 171,
+    "median": 644877,
+    "low": 475000,
+    "high": 775000
+   },
+   "flood": {
+    "year100": 0,
+    "levee": 0
    },
    "bounds": [
     17.4002,
@@ -5255,10 +6850,52 @@
     2025,
     5992
    ],
+   "forest": [
+    2025,
+    9.8
+   ],
+   "parks": [
+    2023,
+    4.6
+   ],
+   "nursery": [
+    2025,
+    521
+   ],
+   "preschool": [
+    2025,
+    1159
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    18.1
+   ],
+   "crime": [
+    2024,
+    37.94
+   ],
+   "theft": [
+    2024,
+    25.23
+   ],
    "trend": {
     "from": 2020,
     "pct": -6,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 22.2,
+    "over": 21,
+    "winter": 33.1,
+    "spring": 22.7,
+    "summer": 15,
+    "autumn": 17.8,
+    "pm25": null
    },
    "hospitals": 1,
    "schools": 27,
@@ -5317,8 +6954,25 @@
     "km": 55
    },
    "bigCity": {
-    "name": "Wrocław",
-    "km": 89
+    "name": "Poznań",
+    "km": 124,
+    "car": 108,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 23,
+     "direct": 0,
+     "min": 91
+    }
+   },
+   "houses": {
+    "deals": 171,
+    "median": 670000,
+    "low": 480000,
+    "high": 820000
+   },
+   "flood": {
+    "year100": 24.8,
+    "levee": 2.4
    },
    "bounds": [
     15.7898,
@@ -5436,10 +7090,52 @@
     2025,
     7152
    ],
+   "forest": [
+    2025,
+    23.5
+   ],
+   "parks": [
+    2023,
+    3.3
+   ],
+   "nursery": [
+    2025,
+    450
+   ],
+   "preschool": [
+    2025,
+    1016
+   ],
+   "clinics": [
+    2025,
+    5
+   ],
+   "doctors": [
+    2025,
+    27.8
+   ],
+   "crime": [
+    2024,
+    53.5
+   ],
+   "theft": [
+    2024,
+    13.91
+   ],
    "trend": {
     "from": 2020,
     "pct": 0,
     "status": "flat"
+   },
+   "air": {
+    "stations": 1,
+    "year": 26.9,
+    "over": 35,
+    "winter": 37.2,
+    "spring": 29.4,
+    "summer": 19.3,
+    "autumn": 21.9,
+    "pm25": 19.3
    },
    "hospitals": 1,
    "schools": 38,
@@ -5503,7 +7199,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 31
+    "km": 51,
+    "car": 40,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 22,
+     "direct": 0,
+     "min": 70
+    }
+   },
+   "houses": {
+    "deals": 429,
+    "median": 610000,
+    "low": 440000,
+    "high": 810000
+   },
+   "flood": {
+    "year100": 0.7,
+    "levee": 0
    },
    "bounds": [
     18.4605,
@@ -5621,10 +7334,52 @@
     2025,
     7238
    ],
+   "forest": [
+    2025,
+    7.6
+   ],
+   "parks": [
+    2023,
+    3
+   ],
+   "nursery": [
+    2025,
+    530
+   ],
+   "preschool": [
+    2025,
+    1222
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    59.4
+   ],
+   "crime": [
+    2024,
+    32.2
+   ],
+   "theft": [
+    2024,
+    20.15
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.3,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 25,
+    "over": 34,
+    "winter": 36.3,
+    "spring": 27.3,
+    "summer": 16.2,
+    "autumn": 20.3,
+    "pm25": null
    },
    "hospitals": 2,
    "schools": 43,
@@ -5676,7 +7431,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 67
+    "km": 81,
+    "car": 67,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 52,
+     "direct": 42,
+     "min": 32
+    }
+   },
+   "houses": {
+    "deals": 274,
+    "median": 620000,
+    "low": 496000,
+    "high": 775000
+   },
+   "flood": {
+    "year100": 0,
+    "levee": 0
    },
    "bounds": [
     16.3783,
@@ -5794,11 +7566,44 @@
     2025,
     7153
    ],
+   "forest": [
+    2025,
+    2.3
+   ],
+   "parks": [
+    2023,
+    5.1
+   ],
+   "nursery": [
+    2024,
+    250
+   ],
+   "preschool": [
+    2025,
+    1011
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    15.8
+   ],
+   "crime": [
+    2024,
+    19.4
+   ],
+   "theft": [
+    2024,
+    12.66
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.9,
     "status": "down"
    },
+   "air": null,
    "hospitals": 2,
    "schools": 14,
    "universities": 0,
@@ -5849,7 +7654,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 31
+    "km": 41,
+    "car": 41,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 79,
+     "direct": 72,
+     "min": 13
+    }
+   },
+   "houses": {
+    "deals": 93,
+    "median": 730000,
+    "low": 435000,
+    "high": 915000
+   },
+   "flood": {
+    "year100": 9.3,
+    "levee": 15
    },
    "bounds": [
     18.5894,
@@ -5967,10 +7789,52 @@
     2025,
     4902
    ],
+   "forest": [
+    2025,
+    45.1
+   ],
+   "parks": [
+    2023,
+    1
+   ],
+   "nursery": [
+    2025,
+    559
+   ],
+   "preschool": [
+    2025,
+    1091
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    25.1
+   ],
+   "crime": [
+    2024,
+    13.04
+   ],
+   "theft": [
+    2024,
+    7.22
+   ],
    "trend": {
     "from": 2020,
     "pct": -7,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 21.4,
+    "over": 18,
+    "winter": 29.9,
+    "spring": 22.8,
+    "summer": 14.4,
+    "autumn": 18.3,
+    "pm25": 14.8
    },
    "hospitals": 3,
    "schools": 25,
@@ -6030,7 +7894,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 57
+    "km": 71,
+    "car": 52,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 22,
+     "direct": 11,
+     "min": 50
+    }
+   },
+   "houses": {
+    "deals": 133,
+    "median": 395000,
+    "low": 230000,
+    "high": 585000
+   },
+   "flood": {
+    "year100": 5.7,
+    "levee": 3.8
    },
    "bounds": [
     17.9599,
@@ -6148,10 +8029,52 @@
     2025,
     5721
    ],
+   "forest": [
+    2025,
+    0.3
+   ],
+   "parks": [
+    2023,
+    9.8
+   ],
+   "nursery": [
+    2025,
+    427
+   ],
+   "preschool": [
+    2025,
+    1186
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    24
+   ],
+   "crime": [
+    2024,
+    19.73
+   ],
+   "theft": [
+    2024,
+    9.88
+   ],
    "trend": {
     "from": 2020,
     "pct": -6.6,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 22.2,
+    "over": 17,
+    "winter": 31.6,
+    "spring": 22.7,
+    "summer": 15.3,
+    "autumn": 19,
+    "pm25": null
    },
    "hospitals": 1,
    "schools": 20,
@@ -6211,7 +8134,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 48
+    "km": 54,
+    "car": 61,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 29,
+     "direct": 14,
+     "min": 43
+    }
+   },
+   "houses": {
+    "deals": 92,
+    "median": 810000,
+    "low": 600000,
+    "high": 1000000
+   },
+   "flood": {
+    "year100": 9.5,
+    "levee": 2.4
    },
    "bounds": [
     16.3131,
@@ -6329,10 +8269,52 @@
     2025,
     5036
    ],
+   "forest": [
+    2025,
+    3.1
+   ],
+   "parks": [
+    2023,
+    1.4
+   ],
+   "nursery": [
+    2025,
+    488
+   ],
+   "preschool": [
+    2025,
+    1071
+   ],
+   "clinics": [
+    2025,
+    6
+   ],
+   "doctors": [
+    2025,
+    22
+   ],
+   "crime": [
+    2024,
+    27.21
+   ],
+   "theft": [
+    2024,
+    12.54
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.1,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 21,
+    "over": 25,
+    "winter": 35.6,
+    "spring": 22.5,
+    "summer": 13.1,
+    "autumn": 12.7,
+    "pm25": 14.8
    },
    "hospitals": 1,
    "schools": 24,
@@ -6392,7 +8374,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 58
+    "km": 73,
+    "car": 75,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 28,
+     "direct": 9,
+     "min": 86
+    }
+   },
+   "houses": {
+    "deals": 216,
+    "median": 365000,
+    "low": 220002,
+    "high": 540000
+   },
+   "flood": {
+    "year100": 8,
+    "levee": 17.6
    },
    "bounds": [
     18.0009,
@@ -6510,10 +8509,52 @@
     2025,
     8238
    ],
+   "forest": [
+    2025,
+    15.3
+   ],
+   "parks": [
+    2023,
+    1.3
+   ],
+   "nursery": [
+    2025,
+    268
+   ],
+   "preschool": [
+    2025,
+    1053
+   ],
+   "clinics": [
+    2025,
+    13
+   ],
+   "doctors": [
+    2025,
+    19.4
+   ],
+   "crime": [
+    2024,
+    22.01
+   ],
+   "theft": [
+    2024,
+    6.78
+   ],
    "trend": {
     "from": 2020,
     "pct": -4.5,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 32.7,
+    "over": 67,
+    "winter": 57.3,
+    "spring": 33,
+    "summer": 14.7,
+    "autumn": 25.6,
+    "pm25": 27.3
    },
    "hospitals": 2,
    "schools": 19,
@@ -6573,7 +8614,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 59
+    "km": 86,
+    "car": 74,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 21,
+     "direct": 19,
+     "min": 82
+    }
+   },
+   "houses": {
+    "deals": 341,
+    "median": 432000,
+    "low": 265000,
+    "high": 710000
+   },
+   "flood": {
+    "year100": 2.5,
+    "levee": 0
    },
    "bounds": [
     19.0129,
@@ -6691,10 +8749,52 @@
     2025,
     7653
    ],
+   "forest": [
+    2025,
+    6.6
+   ],
+   "parks": [
+    2023,
+    3.1
+   ],
+   "nursery": [
+    2025,
+    501
+   ],
+   "preschool": [
+    2025,
+    1190
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    29.7
+   ],
+   "crime": [
+    2024,
+    17.37
+   ],
+   "theft": [
+    2024,
+    9.04
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.5,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 28.4,
+    "over": 41,
+    "winter": 44.5,
+    "spring": 29.8,
+    "summer": 18,
+    "autumn": 21.2,
+    "pm25": null
    },
    "hospitals": 2,
    "schools": 17,
@@ -6750,7 +8850,24 @@
    },
    "bigCity": {
     "name": "Katowice",
-    "km": 58
+    "km": 91,
+    "car": 77,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 17,
+     "direct": 0,
+     "min": 101
+    }
+   },
+   "houses": {
+    "deals": 112,
+    "median": 600000,
+    "low": 365000,
+    "high": 780000
+   },
+   "flood": {
+    "year100": 3.1,
+    "levee": 0
    },
    "bounds": [
     18.5668,
@@ -6869,10 +8986,52 @@
     2025,
     15276
    ],
+   "forest": [
+    2025,
+    51.6
+   ],
+   "parks": [
+    2023,
+    0.5
+   ],
+   "nursery": [
+    2025,
+    106
+   ],
+   "preschool": [
+    2025,
+    1112
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    36.1
+   ],
+   "crime": [
+    2024,
+    21.47
+   ],
+   "theft": [
+    2024,
+    11.12
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.7,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 19.5,
+    "over": 13,
+    "winter": 32.2,
+    "spring": 18.7,
+    "summer": 12.7,
+    "autumn": 14.4,
+    "pm25": 14.4
    },
    "hospitals": 4,
    "schools": 18,
@@ -6920,7 +9079,24 @@
    },
    "bigCity": {
     "name": "Kraków",
-    "km": 87
+    "km": 106,
+    "car": 102,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 19,
+     "direct": 14,
+     "min": 116
+    }
+   },
+   "houses": {
+    "deals": 117,
+    "median": 1800000,
+    "low": 950000,
+    "high": 2600000
+   },
+   "flood": {
+    "year100": 0.5,
+    "levee": 0
    },
    "bounds": [
     19.7699,
@@ -7038,10 +9214,52 @@
     2025,
     5599
    ],
+   "forest": [
+    2025,
+    1.7
+   ],
+   "parks": [
+    2023,
+    2.4
+   ],
+   "nursery": [
+    2025,
+    347
+   ],
+   "preschool": [
+    2025,
+    1132
+   ],
+   "clinics": [
+    2025,
+    13
+   ],
+   "doctors": [
+    2025,
+    25.4
+   ],
+   "crime": [
+    2024,
+    21.42
+   ],
+   "theft": [
+    2024,
+    8.92
+   ],
    "trend": {
     "from": 2020,
     "pct": -6.5,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 28,
+    "over": 44,
+    "winter": 43.8,
+    "spring": 29.6,
+    "summer": 15.9,
+    "autumn": 22.8,
+    "pm25": 21.8
    },
    "hospitals": 1,
    "schools": 10,
@@ -7089,7 +9307,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 81
+    "km": 91,
+    "car": 99,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 22,
+     "direct": 20,
+     "min": 63
+    }
+   },
+   "houses": {
+    "deals": 32,
+    "median": 800000,
+    "low": 360000,
+    "high": 1290000
+   },
+   "flood": {
+    "year100": 18.9,
+    "levee": 0
    },
    "bounds": [
     16.4629,
@@ -7209,10 +9444,52 @@
     2025,
     10368
    ],
+   "forest": [
+    2025,
+    4.6
+   ],
+   "parks": [
+    2023,
+    7.8
+   ],
+   "nursery": [
+    2025,
+    459
+   ],
+   "preschool": [
+    2025,
+    1127
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    32.8
+   ],
+   "crime": [
+    2024,
+    17.1
+   ],
+   "theft": [
+    2024,
+    9.12
+   ],
    "trend": {
     "from": 2020,
     "pct": -2.5,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 16.2,
+    "over": 5,
+    "winter": 21.1,
+    "spring": 18.5,
+    "summer": 12.5,
+    "autumn": 12.8,
+    "pm25": 12.5
    },
    "hospitals": 2,
    "schools": 32,
@@ -7268,7 +9545,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 199
+    "km": 246,
+    "car": 166,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 12,
+     "direct": 4,
+     "min": 180
+    }
+   },
+   "houses": {
+    "deals": 125,
+    "median": 900000,
+    "low": 707540,
+    "high": 1150000
+   },
+   "flood": {
+    "year100": 3.9,
+    "levee": 2.7
    },
    "bounds": [
     15.3543,
@@ -7390,11 +9684,44 @@
     2025,
     12050
    ],
+   "forest": [
+    2025,
+    20.5
+   ],
+   "parks": [
+    2023,
+    0.5
+   ],
+   "nursery": [
+    2025,
+    532
+   ],
+   "preschool": [
+    2025,
+    1024
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    19.4
+   ],
+   "crime": [
+    2024,
+    20.61
+   ],
+   "theft": [
+    2024,
+    11.03
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.3,
     "status": "fast"
    },
+   "air": null,
    "hospitals": 1,
    "schools": 16,
    "universities": 0,
@@ -7453,7 +9780,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 239
+    "km": 360,
+    "car": 243,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 18,
+     "direct": 0,
+     "min": 367
+    }
+   },
+   "houses": {
+    "deals": 51,
+    "median": 1350000,
+    "low": 823300,
+    "high": 2150000
+   },
+   "flood": {
+    "year100": 38.6,
+    "levee": 10.2
    },
    "bounds": [
     14.1853,
@@ -7571,10 +9915,52 @@
     2025,
     5015
    ],
+   "forest": [
+    2025,
+    21.4
+   ],
+   "parks": [
+    2023,
+    2.6
+   ],
+   "nursery": [
+    2025,
+    507
+   ],
+   "preschool": [
+    2025,
+    1161
+   ],
+   "clinics": [
+    2025,
+    8
+   ],
+   "doctors": [
+    2025,
+    16.9
+   ],
+   "crime": [
+    2024,
+    13.11
+   ],
+   "theft": [
+    2024,
+    6.44
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.6,
     "status": "down"
+   },
+   "air": {
+    "stations": 2,
+    "year": 17.8,
+    "over": 12,
+    "winter": 25,
+    "spring": 20,
+    "summer": 12.4,
+    "autumn": 13.7,
+    "pm25": 11.2
    },
    "hospitals": 1,
    "schools": 17,
@@ -7630,7 +10016,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 145
+    "km": 175,
+    "car": 181,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 17,
+     "direct": 13,
+     "min": 116
+    }
+   },
+   "houses": {
+    "deals": 83,
+    "median": 603402,
+    "low": 470000,
+    "high": 720000
+   },
+   "flood": {
+    "year100": 0.3,
+    "levee": 0
    },
    "bounds": [
     16.4574,
@@ -7750,11 +10153,44 @@
     2025,
     4956
    ],
+   "forest": [
+    2025,
+    18.3
+   ],
+   "parks": [
+    2023,
+    2.2
+   ],
+   "nursery": [
+    2025,
+    207
+   ],
+   "preschool": [
+    2025,
+    1077
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    19.6
+   ],
+   "crime": [
+    2024,
+    16.72
+   ],
+   "theft": [
+    2024,
+    6.58
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.2,
     "status": "fast"
    },
+   "air": null,
    "hospitals": 1,
    "schools": 8,
    "universities": 2,
@@ -7809,7 +10245,24 @@
    },
    "bigCity": {
     "name": "Poznań",
-    "km": 101
+    "km": 118,
+    "car": 130,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 15,
+     "direct": 0,
+     "min": 118
+    }
+   },
+   "houses": {
+    "deals": 47,
+    "median": 580000,
+    "low": 420000,
+    "high": 700000
+   },
+   "flood": {
+    "year100": 0,
+    "levee": 0
    },
    "bounds": [
     16.2219,
@@ -7927,11 +10380,44 @@
     2025,
     6069
    ],
+   "forest": [
+    2025,
+    6.5
+   ],
+   "parks": [
+    2023,
+    3.7
+   ],
+   "nursery": [
+    2025,
+    371
+   ],
+   "preschool": [
+    2025,
+    1035
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    23.3
+   ],
+   "crime": [
+    2024,
+    14.23
+   ],
+   "theft": [
+    2024,
+    6.91
+   ],
    "trend": {
     "from": 2020,
     "pct": -3.2,
     "status": "down"
    },
+   "air": null,
    "hospitals": 1,
    "schools": 21,
    "universities": 0,
@@ -7990,7 +10476,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 101
+    "km": 125,
+    "car": 127,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 21,
+     "direct": 3,
+     "min": 108
+    }
+   },
+   "houses": {
+    "deals": 114,
+    "median": 585000,
+    "low": 412000,
+    "high": 815000
+   },
+   "flood": {
+    "year100": 0,
+    "levee": 0
    },
    "bounds": [
     17.3572,
@@ -8110,10 +10613,52 @@
     2025,
     7097
    ],
+   "forest": [
+    2025,
+    5
+   ],
+   "parks": [
+    2023,
+    2
+   ],
+   "nursery": [
+    2025,
+    551
+   ],
+   "preschool": [
+    2025,
+    1331
+   ],
+   "clinics": [
+    2025,
+    7
+   ],
+   "doctors": [
+    2025,
+    31.5
+   ],
+   "crime": [
+    2024,
+    14.68
+   ],
+   "theft": [
+    2024,
+    6.83
+   ],
    "trend": {
     "from": 2020,
     "pct": -2.6,
     "status": "down"
+   },
+   "air": {
+    "stations": 1,
+    "year": 22.2,
+    "over": 23,
+    "winter": 28.6,
+    "spring": 29,
+    "summer": 13.6,
+    "autumn": 17.6,
+    "pm25": 13.9
    },
    "hospitals": 1,
    "schools": 15,
@@ -8161,7 +10706,24 @@
    },
    "bigCity": {
     "name": "Trójmiasto",
-    "km": 50
+    "km": 59,
+    "car": 62,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 0,
+     "direct": 0,
+     "min": null
+    }
+   },
+   "houses": {
+    "deals": 66,
+    "median": 651000,
+    "low": 450000,
+    "high": 795000
+   },
+   "flood": {
+    "year100": 4.1,
+    "levee": 0
    },
    "bounds": [
     17.7898,
@@ -8279,10 +10841,52 @@
     2025,
     4899
    ],
+   "forest": [
+    2025,
+    1.4
+   ],
+   "parks": [
+    2023,
+    4.7
+   ],
+   "nursery": [
+    2025,
+    538
+   ],
+   "preschool": [
+    2025,
+    1281
+   ],
+   "clinics": [
+    2025,
+    9
+   ],
+   "doctors": [
+    2025,
+    25
+   ],
+   "crime": [
+    2024,
+    18.63
+   ],
+   "theft": [
+    2024,
+    9.63
+   ],
    "trend": {
     "from": 2020,
     "pct": -5.7,
     "status": "fast"
+   },
+   "air": {
+    "stations": 1,
+    "year": 27.3,
+    "over": 43,
+    "winter": 48.6,
+    "spring": 25.3,
+    "summer": 15.9,
+    "autumn": 19.2,
+    "pm25": null
    },
    "hospitals": 1,
    "schools": 39,
@@ -8338,7 +10942,24 @@
    },
    "bigCity": {
     "name": "Wrocław",
-    "km": 77
+    "km": 88,
+    "car": 79,
+    "train": {
+     "date": "2027-01-12",
+     "trips": 14,
+     "direct": 2,
+     "min": 96
+    }
+   },
+   "houses": {
+    "deals": 135,
+    "median": 650000,
+    "low": 409000,
+    "high": 860000
+   },
+   "flood": {
+    "year100": 2.3,
+    "levee": 6.6
    },
    "bounds": [
     17.146,

@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const num = new Intl.NumberFormat('ru-RU');
 const none = 'нет данных';
+const ruDate = d => d.split('-').reverse().join('.');
 // Для поиска: без диакритики, пробелов, дефисов и мягких знаков
 const plain = s => s.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/[\p{M}\s\-ьъ]/gu, '');
 
@@ -10,15 +11,40 @@ const load = async url => {
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 };
-let updated, cities, zones, shops, documents;
+let updated, airPeriod, housesFrom, cities, zones, shops, documents;
 try {
-  [{ updated, cities }, zones, shops, documents] = await Promise.all(['cities.json', 'zones.geojson', 'shops.geojson', 'documents.json'].map(f => load(`data/${f}`)));
+  [{ updated, airPeriod, housesFrom, cities }, zones, shops, documents] = await Promise.all(['cities.json', 'zones.geojson', 'shops.geojson', 'documents.json'].map(f => load(`data/${f}`)));
 } catch (e) {
   $('card').hidden = false;
   $('card').textContent = 'Не удалось загрузить данные карты. Обновите страницу.';
   throw e;
 }
 const byId = Object.fromEntries(cities.map(c => [c.id, c]));
+
+const duration = min => [min >= 60 && `${Math.floor(min / 60)} ч`, (min % 60 || !min) && `${min % 60} мин`].filter(Boolean).join(' ');
+const toBig = key => c => (c.tier === 'big' ? 0 : key(c.bigCity)); // большому городу ехать никуда не нужно
+// Показатели таблицы и фильтра. max и min: варианты порога в фильтре; high: чем больше, тем лучше
+const METRICS = [
+  { id: 'people', name: 'Жителей', value: c => c.population?.at(-1)[1], high: true, min: [50000, 100000, 200000] },
+  { id: 'trend', name: 'Население с 2020, %', value: c => c.trend?.pct, high: true, min: [-5, -3, 0] },
+  { id: 'house', name: 'Дом, zł', value: c => c.houses?.median, max: [500000, 600000, 700000, 800000, 1000000], show: v => thousands(v) },
+  { id: 'price', name: 'Квартира, zł за м²', value: c => c.price?.[1], max: [6000, 7000, 8000, 10000] },
+  { id: 'wage', name: 'Зарплата, zł', value: c => c.wage && Math.round(c.wage[1]), high: true, min: [7000, 8000, 9000] },
+  { id: 'unemployment', name: 'Безработица, %', value: c => c.unemployment?.[1], max: [3, 5, 8] },
+  { id: 'car', name: 'На машине до большого города', value: toBig(b => b?.car), max: [30, 60, 90, 120], show: duration },
+  { id: 'train', name: 'На поезде до большого города', value: toBig(b => b?.train.min), max: [30, 60, 90, 120], show: duration },
+  { id: 'air', name: 'Пыль PM10', value: c => c.air?.year, max: [15, 20, 25] },
+  { id: 'flood', name: 'Зона паводка, %', value: c => c.flood?.year100, max: [1, 3, 5, 10] },
+  { id: 'crime', name: 'Преступлений на 1000', value: c => c.crime?.[1], max: [15, 20, 25] },
+  { id: 'nursery', name: 'Мест в яслях на 1000', value: c => c.nursery?.[1], high: true, min: [300, 400, 500] },
+  { id: 'doctors', name: 'Врачей на 10 тыс.', value: c => c.doctors?.[1], high: true, min: [20, 40, 60] },
+];
+const thousands = v => num.format(Math.round(v / 1000) * 1000);
+const show = (m, v) => (m.show ?? num.format)(v);
+let limits = []; // включённые пункты фильтра: [показатель, порог]
+let tiers = null; // отмеченные типы городов, null = все
+const passes = c => (!tiers || tiers.includes(c.tier))
+  && limits.every(([m, limit]) => { const v = m.value(c) ?? null; return v !== null && (m.max ? v <= limit : v >= limit); });
 
 let selected = byId[location.hash.slice(1)] ?? null;
 let showAll = false;
@@ -32,7 +58,7 @@ const css = name => getComputedStyle(root).getPropertyValue(name).trim();
 const narrow = () => matchMedia('(max-width: 760px)').matches;
 const HOME = [[14.1, 49.2], [20.3, 54.85]];
 const padding = () => (narrow()
-  ? { top: 150, bottom: selected ? innerHeight * 0.48 : 40, left: 16, right: 16 }
+  ? { top: 210, bottom: selected ? innerHeight * 0.48 : 40, left: 16, right: 16 }
   : { top: 40, bottom: 40, left: 340, right: selected ? 380 : 40 });
 
 const map = new maplibregl.Map({
@@ -133,9 +159,14 @@ map.on('style.load', () => {
 function paintZones() {
   if (!map.getLayer('names')) return;
   const id = selected?.id ?? '';
-  const all = showAll ? 'all' : '';
+  const filtered = Boolean(tiers || limits.length);
+  const ids = cities.filter(passes).map(c => c.id);
+  // Общая зона склеена из всех городов, поэтому с фильтром рисуем зоны городов по отдельности
+  const all = !showAll ? ['==', ['get', 'id'], ''] : filtered
+    ? ['all', ['in', ['get', 'id'], ['literal', ids]], ['!=', ['get', 'zone'], 'city']] : ['==', ['get', 'id'], 'all'];
+  for (const layer of ['dots', 'names']) map.setFilter(layer, ['in', ['get', 'id'], ['literal', [...ids, id]]]);
   for (const kind of ['fill', 'line']) {
-    map.setFilter(`all-${kind}`, ['==', ['get', 'id'], all]);
+    map.setFilter(`all-${kind}`, all);
     map.setFilter(`selected-${kind}`, ['all', ['==', ['get', 'id'], id], ['!=', ['get', 'zone'], 'city']]);
   }
   map.setFilter('city-line', ['all', ['==', ['get', 'id'], id], ['==', ['get', 'zone'], 'city']]);
@@ -183,6 +214,69 @@ function documentRows(c) {
       ${row('Гражданство', ...wait(citizenship, region.citizenshipWait, 'по закону 6 месяцев'))}
     </dl>
     <p class="note docs">${documents.note}</p>`;
+}
+
+const SEASONS = { winter: 'Зима', spring: 'Весна', summer: 'Лето', autumn: 'Осень' };
+function airRows(c) {
+  const all = cities.filter(x => x.air).map(x => x.air);
+  const average = all.reduce((s, a) => s + a.year, 0) / all.length;
+  const top = Math.max(...all.flatMap(a => Object.keys(SEASONS).map(k => a[k])));
+  const a = c.air;
+  const pct = a && Math.round((a.year / average - 1) * 100);
+  const [cls, word] = pct <= -10 ? ['up', 'Чище среднего'] : pct >= 10 ? ['down', 'Грязнее среднего'] : ['', 'Около среднего'];
+  const share = v => (v ? [`${num.format(v[1])} %`, `площади, ${v[0]} год`] : [none]);
+  return `<h3>Воздух и зелень</h3>
+    ${a ? `<p class="trend ${cls}">${word} по городам карты: ${pct > 0 ? '+' : ''}${pct} %</p>
+    <p class="note docs">Пыль PM10 по сезонам, мкг/м³</p>
+    <dl class="facts seasons">${Object.entries(SEASONS).map(([k, name]) =>
+      `<div><dt>${name}</dt><dd><i style="width:${(a[k] / top) * 100}%"></i></dd><dd>${num.format(a[k])}</dd></div>`).join('')}</dl>` : ''}
+    <dl class="facts">
+      ${a ? row('PM10 за год', num.format(a.year), `станций: ${a.stations}; норма ЕС с 2030 года 20, ВОЗ советует до 15`)
+        + row('Мелкая пыль PM2.5 за год', a.pm25 === null ? none : num.format(a.pm25), 'норма ЕС с 2030 года 10, ВОЗ советует до 5')
+        + row('Дней со смогом', a.over, 'PM10 выше 50 за сутки; допустимо 35 в год')
+        : row('Загрязнение воздуха', none, 'в городе нет станции с полными замерами')}
+      ${row('Леса', ...share(c.forest))}
+      ${row('Парки и зелень во дворах', ...share(c.parks))}
+    </dl>`;
+}
+
+const versus = (key, c) => {
+  const all = cities.map(x => x[key]?.[1]).filter(v => v != null);
+  const pct = Math.round((c[key][1] / (all.reduce((a, b) => a + b, 0) / all.length) - 1) * 100);
+  return `${pct > 0 ? '+' : ''}${pct} % к среднему по карте`;
+};
+function lifeRows(c) {
+  const stat = (key, note) => (c[key] ? [num.format(c[key][1]), `${note}, ${c[key][0]} год`] : [none]);
+  const f = c.flood;
+  return `<h3>Дети и врачи</h3>
+    <dl class="facts">
+      ${row('Места в яслях', ...stat('nursery', 'на 1000 детей до 3 лет'))}
+      ${row('Дети в садах', ...stat('preschool', 'на 1000 детей 3–5 лет; больше 1000, если возят из пригородов'))}
+      ${row('Поликлиники', ...stat('clinics', 'на 10 тыс. жителей'))}
+      ${row('Врачи', ...stat('doctors', 'на 10 тыс. жителей повята'))}
+    </dl>
+    <p class="note docs">Очереди к врачам: <a href="https://terminyleczenia.nfz.gov.pl" target="_blank" rel="noopener">поиск NFZ</a></p>
+    <h3>Безопасность</h3>
+    <dl class="facts">
+      ${row('Преступления', ...(c.crime ? stat('crime', `на 1000 жителей повята, ${versus('crime', c)}`) : [none]))}
+      ${row('Кражи и порча имущества', ...(c.theft ? stat('theft', `на 1000 жителей повята, ${versus('theft', c)}`) : [none]))}
+    </dl>
+    <h3>Риск паводка</h3>
+    <dl class="facts">
+      ${row('Зальёт раз в 100 лет', f ? `${num.format(f.year100)} %` : none, f ? 'площади города, вместе с руслом рек' : '')}
+      ${f?.levee ? row('Ещё зальёт, если прорвёт вал', `${num.format(f.levee)} %`, 'площади города') : ''}
+    </dl>
+    <p class="note docs">Малые ручьи на картах есть не везде. Конкретный адрес проверяйте на <a href="https://wody.isok.gov.pl/hydroportal.html" target="_blank" rel="noopener">Hydroportal</a></p>`;
+}
+function roadRows(c) {
+  const b = c.bigCity;
+  const t = b?.train;
+  const train = t?.trips ? [`от ${duration(t.min)}`, `${t.trips} поездов в будний день, без пересадок ${t.direct}`] : ['нет', 'поездов в расписании не нашли'];
+  return `<h3>Дорога</h3>
+    <dl class="facts">
+      ${c.tier === 'big' ? '' : b ? row(`${b.name} на машине`, duration(b.car), `${b.km} км, без пробок`) + row(`${b.name} на поезде`, ...train) : row('Большой город', none)}
+      ${row('Аэропорт', `${c.airport.km} км`, `${c.airport.name}, по прямой`)}
+    </dl>`;
 }
 
 function shopRows(c) {
@@ -245,8 +339,13 @@ function showCard() {
       ${row('Безработица', ...stat(c.unemployment, '%'))}
       ${row('Средняя зарплата, брутто', ...stat(c.wage && [c.wage[0], Math.round(c.wage[1])], 'zł'))}
       ${row('Квартиры, цена за м²', ...stat(c.price, 'zł'))}
+      ${row('Дом с участком, целиком', ...(c.houses?.median ? [`${thousands(c.houses.median)} zł`, `половина сделок от ${thousands(c.houses.low)} до ${thousands(c.houses.high)}; ${c.houses.deals} сделок в городе и зелёной зоне с ${ruDate(housesFrom)}`]
+    : [none, c.houses ? `в реестре мало сделок: ${c.houses.deals}` : '']))}
     </dl>
     ${documentRows(c)}
+    ${roadRows(c)}
+    ${airRows(c)}
+    ${lifeRows(c)}
     <h3>Инфраструктура в городе</h3>
     <dl class="facts">
       ${row('Больницы и их корпуса', found(c.hospitals))}
@@ -257,15 +356,10 @@ function showCard() {
     </dl>
     ${shopRows(c)}
     <div id="groceries"></div>
-    <h3>Расстояния по прямой</h3>
-    <dl class="facts">
-      ${row('Аэропорт', `${c.airport.km} км`, c.airport.name)}
-      ${c.bigCity ? row('Большой город', `${c.bigCity.km} км`, c.bigCity.name) : ''}
-    </dl>
     <h3>Природа</h3><p>${c.nature}</p>
     ${c.includes ? `<h3>Состав</h3><p>${c.includes.join(', ')}</p>` : ''}
     ${c.nearby ? `<h3>Соседи по агломерации</h3><p>${c.nearby.join(', ')}</p>` : ''}
-    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), сроки ДП и гражданства по отзывам в Telegram и Threads, проверено ${documents.updated.split('-').reverse().join('.')}. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${updated.split('-').reverse().join('.')}.</footer>`;
+    <footer>${people || c.wage ? `Статистика: GUS. ${district} ` : ''}Документы: сайты ужондов, сроки ПМЖ по данным UdSC (${documents.period}), сроки ДП и гражданства по отзывам в Telegram и Threads, проверено ${ruDate(documents.updated)}. Воздух: станции GIOŚ, с ${ruDate(airPeriod.from)} по ${ruDate(airPeriod.to)}, свежие замеры ещё могут уточнить. Цены домов: реестр сделок RCN, дома и близняки вместе. Паводок: карты Wody Polskie. Дорога: OSRM и расписание Transitous. Магазины: списки сетей через All The Places. Инфраструктура и границы: OpenStreetMap. Возможны пропуски и повторы, поэтому числа годятся только для примерного сравнения. Данные собраны ${ruDate(updated)}.</footer>`;
   $('card').scrollTop = 0;
   showGroceryRows();
   if ($('shops')) $('shops').onclick = e => {
@@ -317,13 +411,14 @@ function setActive(option) {
 }
 function openList(text = '') {
   const q = plain(text);
-  const starts = cities.filter(c => keys.get(c).some(k => k.startsWith(q)));
-  const found = starts.length ? starts : cities.filter(c => keys.get(c).some(k => k.includes(q)));
+  const pool = cities.filter(passes);
+  const starts = pool.filter(c => keys.get(c).some(k => k.startsWith(q)));
+  const found = starts.length ? starts : pool.filter(c => keys.get(c).some(k => k.includes(q)));
   list.innerHTML = Object.entries(GROUPS).map(([tier, title]) => {
     const items = found.filter(c => c.tier === tier).sort((a, b) => a.name.localeCompare(b.name, 'pl'));
     return items.length ? `<div role="group" aria-label="${title}"><h3 aria-hidden="true">${title}</h3>${items.map(c =>
       `<div role="option" id="o-${c.id}" data-id="${c.id}" aria-selected="${c === selected}"><span>${c.name}</span><small>${c.ru}</small></div>`).join('')}</div>` : '';
-  }).join('') || '<p>Такого города на карте нет</p>';
+  }).join('') || `<p>${pool.length < cities.length ? 'Среди отобранных фильтром такого города нет' : 'Такого города на карте нет'}</p>`;
   list.hidden = false;
   input.setAttribute('aria-expanded', true);
   list.scrollTop = 0;
@@ -369,6 +464,72 @@ $('all').onclick = () => {
   $('all').textContent = showAll ? 'Скрыть все зоны' : 'Показать все зоны';
   paintZones();
 };
+
+// Фильтр
+const filters = $('filters');
+filters.innerHTML = `<fieldset><legend>Тип города</legend>${Object.entries(GROUPS).map(([tier, title]) =>
+  `<label><input type="checkbox" name="tier" value="${tier}" checked>${title}</label>`).join('')}</fieldset>
+  ${METRICS.map(m => `<label>${m.name}<select name="${m.id}"><option value="">любое</option>${(m.max ?? m.min).map(v =>
+    `<option value="${v}">${m.max ? 'до' : 'от'} ${show(m, v)}</option>`).join('')}</select></label>`).join('')}
+  <button type="button" id="clear">Сбросить</button>
+  <p class="note docs" id="matched" role="status"></p>`;
+function applyFilter() {
+  const data = new FormData(filters);
+  tiers = data.getAll('tier');
+  if (tiers.length === Object.keys(GROUPS).length) tiers = null;
+  // Фильтр живёт в адресе, чтобы ссылкой можно было поделиться: ?tier=mid-scenic&house=700000
+  const query = new URLSearchParams([...(tiers ? [['tier', tiers.join('-')]] : []), ...METRICS.map(m => [m.id, data.get(m.id)]).filter(p => p[1])]);
+  history.replaceState(null, '', location.pathname + (query.size ? `?${query}` : '') + location.hash);
+  limits = METRICS.filter(m => data.get(m.id)).map(m => [m, Number(data.get(m.id))]);
+  const count = cities.filter(passes).length;
+  const unknown = cities.filter(c => (!tiers || tiers.includes(c.tier)) && limits.some(([m]) => m.value(c) == null)).length;
+  const on = tiers || limits.length;
+  $('filter').firstElementChild.textContent = on ? `Фильтр городов: ${count} из ${cities.length}` : 'Фильтр городов';
+  $('matched').textContent = `Подходит ${count} из ${cities.length}.${unknown ? ` Скрыто, потому что нет данных или поездов: ${unknown}.` : ''}`;
+  paintZones();
+}
+filters.onchange = applyFilter;
+filters.onsubmit = e => e.preventDefault();
+$('clear').onclick = () => { filters.reset(); applyFilter(); };
+for (const [name, value] of new URLSearchParams(location.search)) {
+  if (name === 'tier') for (const box of filters.querySelectorAll('[name=tier]')) box.checked = value.split('-').includes(box.value);
+  const option = [...filters.querySelectorAll('select')].find(x => x.name === name)?.querySelector(`option[value="${CSS.escape(value)}"]`);
+  if (option) option.selected = true; // незнакомые пороги из чужой ссылки пропускаем
+}
+applyFilter();
+
+// Таблица
+const table = $('table');
+let sort = { id: 'name', dir: 1 };
+function showTable() {
+  const m = METRICS.find(x => x.id === sort.id);
+  const byName = (a, b) => a.name.localeCompare(b.name, 'pl');
+  // Города без данных всегда внизу
+  const compare = (a, b) => {
+    if (!m) return byName(a, b) * sort.dir;
+    const [x, y] = [m.value(a) ?? null, m.value(b) ?? null];
+    return (x === null) - (y === null) || (x - y) * sort.dir || byName(a, b);
+  };
+  const head = (id, name) => `<th scope="col" aria-sort="${sort.id !== id ? 'none' : sort.dir > 0 ? 'ascending' : 'descending'}"><button type="button" data-sort="${id}">${name}</button></th>`;
+  const list = cities.filter(passes).sort(compare);
+  $('table-count').textContent = list.length < cities.length ? `По фильтру: ${list.length} из ${cities.length}` : `Все города: ${cities.length}`;
+  table.querySelector('table').innerHTML = `<thead><tr>${head('name', 'Город')}${METRICS.map(x => head(x.id, x.name)).join('')}</tr></thead>
+    <tbody>${list.map(c => `<tr><th scope="row"><button type="button" data-id="${c.id}">${c.name}</button></th>${METRICS.map(x => {
+      const v = x.value(c) ?? null;
+      return `<td>${v === null ? '<span aria-label="нет данных">–</span>' : show(x, v)}</td>`;
+    }).join('')}</tr>`).join('')}</tbody>`;
+}
+$('compare').onclick = () => { showTable(); table.showModal(); };
+$('table-close').onclick = () => table.close();
+table.onclick = e => {
+  const { sort: id, id: city } = e.target.dataset;
+  if (city) { table.close(); select(byId[city], true); }
+  if (!id) return;
+  sort = { id, dir: sort.id === id ? -sort.dir : METRICS.find(m => m.id === id)?.high ? -1 : 1 };
+  showTable();
+  table.querySelector(`[data-sort=${id}]`).focus();
+};
+
 function setTheme(theme) {
   root.dataset.theme = theme;
   map.setStyle(styleUrl(), { diff: false });
